@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.6.4"
+version: "1.6.5"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -85,6 +85,16 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.6.5: fixes audit.db getting damaged while running ("file is not a
+  database" until a restart): a Nostr relay connection (TLS) closed from
+  another thread could write into the database; it is now shut down safely,
+  and a database found damaged is moved aside and recreated on the fly. New:
+  cheap-hashrate alerts also by Telegram; automatic rentals on MRR (off and
+  simulating by default; renting for real needs a daily budget, a maximum per
+  rental, a price ceiling and hours); a hide-data button for screenshots; big
+  centred rent confirmations; cancel an unpaid PyBLOCK order; the invoice's
+  copy button now shows it copied.
+
   1.6.4: choose a backup gateway for PyBLOCK orders ("Usar como respaldo" /
   "Sin respaldo" next to "Usar este"): PyBLOCK moves the rented power to it
   while the main gateway does not answer.
