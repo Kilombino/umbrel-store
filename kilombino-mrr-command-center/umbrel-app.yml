@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.6.5"
+version: "1.6.6"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -85,6 +85,10 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.6.6: opening the login address while already signed in (a bookmark or a
+  password manager) now takes you to the panel instead of "not found"; no
+  more TypeError traceback in the log for HEAD requests.
+
   1.6.5: fixes audit.db getting damaged while running ("file is not a
   database" until a restart): a Nostr relay connection (TLS) closed from
   another thread could write into the database; it is now shut down safely,
