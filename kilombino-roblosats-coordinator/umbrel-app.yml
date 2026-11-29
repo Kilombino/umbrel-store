@@ -2,7 +2,7 @@ manifestVersion: 1.3.0
 id: kilombino-roblosats-coordinator
 category: bitcoin
 name: Roblosats Coordinator
-version: "0.9.17"
+version: "0.9.17.1"
 tagline: Run your own Roblosats coordinator on Bitcoin (BLAKE2b)
 description: >-
   Run a coordinator of Roblosats, the P2P exchange of the Bitcoin BLAKE2b
@@ -73,6 +73,12 @@ description: >-
   https://github.com/Kilombino/roblosats-deploy/blob/roblosats/COORDINATOR.md
   first.
 releaseNotes: >-
+  0.9.17.1: price from NonKYC only. Neoxa is shutting down, so the
+  coordinator no longer asks it; NonKYC (its BTCB2/USDT and BTCB2/BTC books)
+  is the single price venue, still limited to a 5% move per refresh. Same
+  Roblosats 0.9.17 otherwise.
+
+
   Roblosats Coordinator 0.9.17. Signed actions (security fix
   GHSA-22q8-9ghc-jg3h): every write a robot makes is signed with its own key
   and bound to your coordinator, so the token every coordinator of the

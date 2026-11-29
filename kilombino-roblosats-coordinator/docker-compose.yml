@@ -69,9 +69,10 @@ x-roblosats: &roblosats
     STRFRY_HOST: 127.0.0.1
     STRFRY_PORT: "7778"
     NETWORK: mainnet
-    # Price of Bitcoin (BLAKE2b): NonKYC and Neoxa, through mempool.kilombino.com (they block Tor).
+    # Price of Bitcoin (BLAKE2b): NonKYC (BTCB2/USDT and BTCB2/BTC), through mempool.kilombino.com
+    # (it blocks Tor). Neoxa is shutting down: NonKYC is the only venue, so BTCB2_MIN_VENUES=1.
     MARKET_PRICE_APIS: https://mempool.kilombino.com/nonkyc-ticker
-    NEOXA_TICKER_URL: https://mempool.kilombino.com/neoxa-ticker
+    BTCB2_MIN_VENUES: "1"
     MEMPOOL_FEES_URL: https://mempool.kilombino.com
     BTCB2_FALLBACK_USD: "300"
     I2P_ALIAS: ""
