@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.6.7"
+version: "1.6.8"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -85,6 +85,9 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.6.8: the cheap-hashrate alerts card has "Probar Nostr" and "Probar
+  Telegram", which test each channel on its own.
+
   1.6.7: a rental's worker is no longer lost when MRR stops giving its pool
   around the end of the rental (finished rentals showed "sin worker" and no
   verdict); ones saved that way are re-measured when the app starts. The
