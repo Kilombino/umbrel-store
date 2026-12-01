@@ -3,7 +3,7 @@ manifestVersion: 1.3.0
 id: kilombino-mempool
 category: bitcoin
 name: Mempool Kilombino
-version: "3.2.1.4"
+version: "3.2.1.5"
 tagline: Mempool explorer for the Bitcoin BLAKE2b chain, by Kilombino
 description: >-
   The explorer that runs at mempool.kilombino.com, on your own Umbrel: blocks,
@@ -68,6 +68,13 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  3.2.1.5: NonKYC renamed the market (images v3.2.1-k4). On 1 Dec 2026
+  BTCB2/USDT and BTCB2/BTC became XBT/USDT and XBT/BTC and the old names
+  stopped answering, so the USD price and the "1 BTC =" Poolsats figure went
+  blank. Prices are read from XBT_USDT and XBT_BTC again (BTCB2 kept only as
+  a last resort), and the header links open the new markets.
+
+
   3.2.1.4: prices from NonKYC (images v3.2.1-k3). Neoxa is shutting down, so
   the USD price of BTCB2 (header, conversions, price history) and the
   "1 BTC =" Poolsats figure now come from NonKYC's BTCB2/USDT and BTCB2/BTC
