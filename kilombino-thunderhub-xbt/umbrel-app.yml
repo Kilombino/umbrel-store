@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.0-xbt.4"
+version: "0.19.0-xbt.5"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -14,7 +14,7 @@ description: >-
   WHAT CHANGES FROM THUNDERHUB
 
 
-  Fiat prices of BTCB2 come from NonKYC's BTCB2/USDT market, not the SHA-256
+  Fiat prices of BTCB2 come from NonKYC's XBT/USDT market, not the SHA-256
   chain's price. Transactions, addresses, fee rates and block height come from
   mempool.kilombino.com, which follows the BLAKE2b chain. Node and channel
   links open lightning.paperclippool.xyz. Amboss and Magma, which belong to
@@ -50,6 +50,12 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.0-xbt.5: NonKYC renamed the market. On 1 Dec 2026 BTCB2/USDT became
+  XBT/USDT and the old name stopped answering, so the USD price went blank.
+  The price is read from XBT_USDT again, with BTCB2_USDT only as a last resort
+  and Neoxa after it. Everything else is as in 0.19.0-xbt.4.
+
+
   0.19.0-xbt.4: fiat prices from NonKYC. Neoxa is shutting down, so the USD
   price of BTCB2 now comes from NonKYC's BTCB2/USDT market, with Neoxa only as
   a fallback while it still answers. Everything else is as in 0.19.0-xbt.3.
