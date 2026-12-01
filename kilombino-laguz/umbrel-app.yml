@@ -1,0 +1,72 @@
+manifestVersion: 1.1
+id: kilombino-laguz
+category: bitcoin
+name: Laguz
+version: "0.1.16"
+tagline: PyBLOCK Crew XBT Lightning Node Blake2b
+icon: https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-laguz/icon.svg
+description: >-
+  Laguz Hub by PyBLØCK (https://b.pyblock.xyz:8443/laguz.php), mirrored unchanged in Kilombino's
+  store with PyBLØCK's permission: the same images, pinned by the same digests, with only the app id
+  changed. Install it from one store only: this copy and the one in the PyBLØCK store use the same
+  ports (2177 and 9935). It needs PATUM (Knots) or PATUM (Plumb) from the PyBLØCK community store
+  (https://github.com/PyBLOCK-Bitcoin/PyBLOCK-Umbrel-Store). Problems with the app itself go to PyBLØCK.
+
+
+  ᛚ Laguz is a self-custodial Lightning hub for XBT (Bitcoin BLAKE2b), built by PyBLØCK.
+
+  It runs an LND node (lightning-fork, BLAKE2b) on top of your PATUM (Knots) or PATUM (Plumb) and a web dashboard to open
+  channels, send and receive, and connect the PyBLØCK app with one tap over Nostr Wallet Connect.
+
+  Your node, your keys, your channels. No accounts, no custodian.
+
+  Requires PATUM (Knots) or PATUM (Plumb), fully synced.
+  To accept inbound channels from other nodes, forward (router) 9935 -> (device) 9935.
+
+  Important: fund channels only with XBT coins received after the chain split (coins mined or received
+  on XBT). Coins from before the split also exist on Bitcoin and could be replayed there.
+
+  Laguz is a fork of Alby Hub (Apache-2.0). Source: https://gitlab.com/astrolexis-group1/laguz
+developer: PyBLOCK Crew
+website: https://b.pyblock.xyz:8443/laguz.php
+dependencies:
+  - pyblock-bitcoinknots
+repo: https://gitlab.com/astrolexis-group1/laguz
+support: https://t.me/pyblockpool
+port: 2177
+gallery:
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-laguz/gallery/1.jpg
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-laguz/gallery/2.jpg
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-laguz/gallery/3.jpg
+path: ""
+defaultPassword: ""
+releaseNotes: >-
+  LND lightning-fork 0.21.8-beta-blake2b.24.1 (based on lnd 0.21.8). LND now keeps running while PATUM
+  restarts or warms up, instead of shutting down and taking every channel offline. Channels that stayed
+  opening, or closes that never resolved, on a pruned node are found again (the first start after the
+  update may take a little longer while it rescans). Steadier cooperative closes and reconnections.
+  Hub 0.1.12 unchanged. Same channels, same data, same 24-word recovery phrase: nothing to do.
+widgets:
+  - id: "stats"
+    type: "four-stats"
+    refresh: "30s"
+    endpoint: "mempool:8032/api/widget/stats"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "Channels"
+          text: "3"
+          subtext: "open"
+        - title: "Lightning"
+          text: "250k"
+          subtext: "sats"
+        - title: "On-chain"
+          text: "51k"
+          subtext: "sats"
+        - title: "Peers"
+          text: "4"
+          subtext: "connected"
+submitter: Kilombino
+submission: https://github.com/Kilombino/umbrel-store

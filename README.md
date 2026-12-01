@@ -26,6 +26,7 @@ https://github.com/Kilombino/umbrel-store
 | [Lightning Stream](kilombino-lightning-stream) | Lazarus's Lightning Stream, unchanged (same images and digests): buy and sell services over Lightning, and rent hashrate peer to peer. Runs on Lightning XBT or Lightning Fork. Install it from one store only |
 | [DATUM CONVOY](kilombino-datum-convoy) | CONVOY's DATUM Gateway v0.5.0beta with CONVOY #7, #4, #38 and #40 (Kilombino's own build), on the Bitcoin node you choose; stratum on 23338 |
 | [MRR Command Center](kilombino-mrr-command-center) | Rent BLAKE2b hashrate on MiningRigRentals by hand and check what each rental delivers to your DATUM CONVOY. Asks for your MRR API key after you sign in |
+| [Laguz Hub](kilombino-laguz) | PyBLØCK's Laguz Hub, unchanged (same images and digests), mirrored with PyBLØCK's permission: a self-custodial Lightning hub for the BLAKE2b chain (a fork of Alby Hub) with its own LND and Nostr Wallet Connect. Needs PATUM from the PyBLØCK store (`https://github.com/PyBLOCK-Bitcoin/PyBLOCK-Umbrel-Store`). Install it from one store only |
 
 ## Everything from this store
 
@@ -54,3 +55,5 @@ Lightning XBT and Electrs Pruned (Kilombino) are Paul Lamb's Lightning Fork and
 Electrs Pruned (`https://github.com/paulscode/umbrel-store`, MIT; the license is
 in each app's folder where Paul's files are copied). Bitcoin Knots is Horizon BTC
 and Léo Haf's app. Lightning Stream is Lazarus's, unchanged.
+Laguz Hub is PyBLØCK's (`https://gitlab.com/astrolexis-group1/laguz`, Apache-2.0),
+unchanged, with their permission.

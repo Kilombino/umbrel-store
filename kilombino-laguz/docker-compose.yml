@@ -1,0 +1,90 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: kilombino-laguz_hub_1
+      APP_PORT: 8080
+      PROXY_AUTH_ADD: "false"   # the hub has its own unlock password
+
+  lnd:
+    image: registry.gitlab.com/astrolexis-group1/laguz/lnd:v0.21.8-beta-blake2b.24.1-laguz1@sha256:04b5e4eca5669166b5334a5f4a606c7886e84230b866718c9aa88db5f314095a
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 5m
+    command:   # the image's ENTRYPOINT is `lnd --lnddir=/data`
+      - --alias=Laguz
+      - --color=#b96bff
+      - --listen=0.0.0.0:9935
+      - --rpclisten=0.0.0.0:10009
+      - --restlisten=0.0.0.0:8080
+      - --tlsextradomain=kilombino-laguz_lnd_1
+      - --tlsextraip=${APP_LAGUZ_LND_IP}
+      - --bitcoin.mainnet
+      - --bitcoin.node=bitcoind
+      - --bitcoind.rpchost=${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_RPC_PORT}
+      - --bitcoind.rpcuser=${APP_BITCOIN_RPC_USER}
+      - --bitcoind.rpcpass=${APP_BITCOIN_RPC_PASS}
+      - --bitcoind.zmqpubrawblock=tcp://${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_ZMQ_RAWBLOCK_PORT}
+      - --bitcoind.zmqpubrawtx=tcp://${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_ZMQ_RAWTX_PORT}
+      - --bitcoind.estimatemode=CONSERVATIVE
+      - --wallet-unlock-password-file=/data/wallet.pw
+      - --wallet-unlock-allow-create
+      - --accept-keysend
+      - --maxpendingchannels=5
+      - --protocol.wumbo-channels   # channels above 16,777,215 sats, when both nodes allow it
+      - --maxchansize=100000000     # but never more than 1 XBT in one channel
+    volumes:
+      - ${APP_DATA_DIR}/data/lnd:/data
+    ports:
+      - "9935:9935"   # p2p, so other XBT nodes can open channels to you
+    networks:
+      default:
+        ipv4_address: ${APP_LAGUZ_LND_IP}
+
+  hub:
+    image: registry.gitlab.com/astrolexis-group1/laguz/hub:0.1.12@sha256:e88c03a36fcfacd0a5e9df6ae2cb5a3263fdfb743c79c0bf4b2b95c1c59d72ac
+    user: "1000:1000"
+    restart: unless-stopped
+    depends_on:
+      - lnd
+      - mempool
+    environment:
+      WORK_DIR: /data
+      PORT: "8080"
+      BIND_ADDRESS: 0.0.0.0
+      NETWORK: bitcoin
+      LN_BACKEND_TYPE: LND
+      LND_ADDRESS: ${APP_LAGUZ_LND_IP}:10009
+      LND_CERT_FILE: /lnd/tls.cert
+      LND_MACAROON_FILE: /lnd/data/chain/bitcoin/mainnet/admin.macaroon
+      LND_WALLET_PASSWORD_FILE: /lnd/wallet.pw   # first run: the hub creates the LND wallet (GenSeed + InitWallet) with it
+      LND_CONF_FILE: ""
+      MEMPOOL_API: http://kilombino-laguz_mempool_1:8032/api   # the hub's own chain backend (internal; wallet queries stay on your node)
+      LAGUZ_EXPLORER_URL: https://mempool.guide              # explorer opened by "view transaction" links; your own mempool: http://umbrel.local:3006
+      RELAY: wss://nostr.pyblock.xyz:8443
+      LAGUZ_PRICE_URL: https://b.pyblock.xyz:8443/api/app/blake2b_widgets.php
+      AUTO_LINK_ALBY_ACCOUNT: "false"
+      SEND_EVENTS_TO_ALBY: "false"
+    volumes:
+      - ${APP_DATA_DIR}/data/hub:/data
+      - ${APP_DATA_DIR}/data/lnd:/lnd:ro
+
+  mempool:
+    # mempool.space-style API for XBT (fees, txs, node details) from Knots + LND, so the hub never asks BTC mempool.space
+    image: registry.gitlab.com/astrolexis-group1/laguz/mempool:0.1.1@sha256:b8f4c1cb911779b24ffa764d38b63732a05e2e6a3786d3bc7676f9e7e133aeb3
+    user: "1000:1000"
+    restart: on-failure
+    depends_on:
+      - lnd
+    environment:
+      LAGUZ_BTC_RPC_URL: http://${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_RPC_PORT}
+      LAGUZ_BTC_RPC_USER: ${APP_BITCOIN_RPC_USER}
+      LAGUZ_BTC_RPC_PASS: ${APP_BITCOIN_RPC_PASS}
+      LAGUZ_LND_REST: https://${APP_LAGUZ_LND_IP}:8080
+      LAGUZ_LND_TLS_CERT: /lnd/tls.cert
+      LAGUZ_LND_MACAROON: /lnd/data/chain/bitcoin/mainnet/readonly.macaroon
+      LAGUZ_MEMPOOL_BIND: 0.0.0.0
+      LAGUZ_MEMPOOL_PORT: "8032"
+    volumes:
+      - ${APP_DATA_DIR}/data/lnd:/lnd:ro
