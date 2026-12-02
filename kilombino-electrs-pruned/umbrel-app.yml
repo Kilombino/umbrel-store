@@ -8,7 +8,7 @@ implements:
   - paulscode-electrs-pruned
 category: bitcoin
 name: Electrs Pruned (Kilombino)
-version: "0.11.1.18"
+version: "0.11.1.19"
 tagline: A second Electrum server, for your pruned node
 description: >-
   Paul Lamb's Electrs Pruned (github.com/paulscode/umbrel-store), copied for
@@ -109,8 +109,19 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  First version in Kilombino's store: Paul Lamb's Electrs Pruned 0.11.1.18,
-  on port 50601. Paul's notes for that version follow.
+  Paul Lamb's Electrs Pruned 0.11.1.19, a security update. Paul's notes follow.
+
+
+  The proxy inside this app is now v0.8.4-blake2b.1, built on btc-rpc-proxy
+  0.8.4. It refuses a block fetched from a peer that repeats a transaction,
+  which could otherwise carry a forged transaction list under a valid block
+  hash. It also checks passwords in constant time, waits a quarter second before
+  refusing a wrong one, and no longer tells peers it is a proxy. Nothing you
+  have set changes, and no reindex is needed.
+
+
+  FROM 0.11.1.18 (the first version in Kilombino's store, on port 50601):
+
 
 
   Fixes indexing that stops a few hundred blocks after the BLAKE2b chain split
