@@ -4,7 +4,7 @@ manifestVersion: 1.3.0
 id: kilombino-jam-xbt
 category: bitcoin
 name: JoinBlaket
-version: "0.43.0-xbt11"
+version: "0.44.1-xbt1"
 tagline: CoinJoin on Bitcoin (BLAKE2b) with the Jam wallet
 description: >-
   JoinBlaket is JoinMarket-NG built for the Bitcoin (BLAKE2b) chain, with the
@@ -57,13 +57,11 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  JoinBlaket 0.43.0-xbt11. Send: the CoinJoin size warning no longer
-  disappears when the first orderbook request fails (it retries and refreshes
-  the orderbook). With fewer makers with a fidelity bond than collaborators, it
-  says the CoinJoin will use at most those makers and checks the amount against
-  them. Telegram: after start, the orderbook watcher and the maker say how many
-  directories they reached (Connected: X/N), with a warning when not all. Your
-  wallets are kept. From 0.43.0-xbt10: the orderbook shows the largest CoinJoin
-  1, 2 and 3 makers can fill. Jam v2.0.0-beta.4-xbt10.
+  JoinBlaket 0.44.1-xbt1, on JoinMarket-NG 0.44.1. Safer CoinJoins: makers
+  refuse transactions with a locktime far in the future or a relative
+  locktime, and takers drop makers that declare your own coins or reuse an
+  address. Fidelity bonds are still checked on your own Bitcoin BLAKE2b node.
+  Confirmed CoinJoins now appear in the wallet history. New JoinBlaket icon.
+  Your wallets are kept. Jam v2.0.0-beta.4-xbt10.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
