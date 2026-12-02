@@ -10,16 +10,16 @@ name: Lightning XBT
 # Lightning Fork reads this one the same way.
 implements:
   - paulscode-lightning-fork
-version: "0.21.8-beta-blake2b.24.1.1"
+version: "0.21.8-beta-blake2b.24.4"
 tagline: A Lightning Network node for the Bitcoin BLAKE2b chain
 description: >-
   Lightning XBT is Paul Lamb's Lightning Fork (github.com/paulscode/lightning-fork),
   packaged by Kilombino for this store with all the credit to Paul. It is the
-  same Lightning node, plus the dashboard changes Kilombino has proposed to Paul
-  and that are not in his release yet: the payments list shows your newest
-  payments instead of LND's first 100, and the dashboard can take fee rates and
-  transaction links from Mempool Kilombino or from any Mempool app that offers
-  itself. It installs beside Paul's Lightning Fork, on ports of its own.
+  same Lightning node and the same dashboard (which shows your newest payments
+  first and takes fee rates and transaction links from Mempool Kilombino or any
+  Mempool app that offers itself, both from Kilombino and now in Paul's
+  release), and it fills the official Mempool app's Lightning tab. It installs
+  beside Paul's Lightning Fork, on ports of its own.
 
 
   Lightning Fork is LND with the changes needed to follow the Bitcoin BLAKE2b
@@ -87,7 +87,7 @@ developer: Paul Lamb (Lightning Fork), packaged by Kilombino
 website: https://github.com/paulscode/lightning-fork
 dependencies:
   - bitcoin
-repo: https://github.com/Kilombino/umbrel-lightning-fork/tree/lightning-xbt
+repo: https://github.com/Kilombino/umbrel-lightning-fork/tree/lightning-xbt-24.4
 support: https://t.me/Kilombino
 # Tile port, clear of Lightning Fork (7156) and of this store's other tiles.
 port: 7169
@@ -99,17 +99,92 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lightning XBT 0.21.8-beta-blake2b.24.1.1: Lightning Fork 0.21.8-beta-blake2b.24.1
-  by Paul Lamb, with dashboard 1.3.2-blake2b.24-xbt1 (Paul's 1.3.2-blake2b.24
-  plus Kilombino's newest-payments-first list and Mempool app list). The app
-  now sits in the Lightning category of the App Store, and it can stand in for
-  Paul's Lightning Fork: ThunderHub XBT, Roblosats Coordinator and any other
-  app that asks for Lightning Fork offer this node in their node selector once
-  it is installed.
+  Lightning XBT 0.21.8-beta-blake2b.24.4: Lightning Fork 0.21.8-beta-blake2b.24.4
+  by Paul Lamb, with dashboard 1.3.2-blake2b.24.4-xbt1 (Paul's 1.3.2-blake2b.24.4,
+  which now carries Kilombino's newest-payments-first list and Mempool app list,
+  plus the Lightning XBT name and this app's ports).
+
+
+  - The official Mempool app's Lightning tab now loads. That app reads only
+  the official Lightning Node app, at its address and folder, and turned the
+  tab on for this app too, so the tab stayed empty. While Mempool is installed
+  and the Lightning Node app is not, Lightning XBT now answers there with its
+  REST API (read requests only) and keeps a certificate and its read-only
+  macaroon in that folder, nothing else of the wallet. Restart Mempool once
+  after this update, so it reads them. Installing the Lightning Node app later
+  removes these copies (reported by a user).
+
+  - Bridge settings in the dashboard: the new choice for when Tor cannot read
+  the price (bridgerpc.feedfallback), off by default; see below.
 
 
   Lightning Fork's own notes follow.
 
+
+  - The bridge reads NonKYC's market again. NonKYC renamed the coin from
+  BTCB2 to XBT on 2026-12-01, and since then a bridge following the market
+  has quoted nothing, because the old name no longer answers. It now reads
+  the XBT_BTC and XBT_USDT markets, and only while NonKYC names the market
+  Bitcoin Blake2B, so a ticker later given to another coin is never read as
+  this one (reported by Kilombino). Fiat amounts and the market rate that
+  SHA256 invoice payments are checked against read the XBT markets the same
+  way.
+
+  - The bridge, when Tor cannot read the price: it now tries again at once
+  on a new Tor circuit, which most likely leaves through another exit.
+  NonKYC has refused Tor's exits before, and while it does the bridge quotes
+  nothing. A new choice in the bridge settings lets the bridge read NonKYC
+  and CoinCodex directly or through a SOCKS5 proxy of yours (a VPN's, for
+  instance) instead. It is off by default, because either way shows them an
+  address: this server's, or the proxy's. The bridge's market line shows how
+  the price was last read, and says so when Tor cannot read it (suggested by
+  Kilombino).
+
+  - Resize Channels: with each resize, Lightning Fork now tells the peer the
+  most it lets the peer have in flight on the resized channel, and records
+  the peer's own value (from Kilombino). Nothing uses these values yet; a
+  later release will apply them.
+
+
+  From 0.21.8-beta-blake2b.24.2.1, if you are updating from an earlier
+  version:
+
+  - The payments list shows your newest payments. It showed the first 100
+  the node had made, so on a node with more, the latest never appeared
+  (from Kilombino).
+
+
+  From 0.21.8-beta-blake2b.24.2.0, if you are updating from an earlier
+  version:
+
+  - The bridge prices from NonKYC. The Neoxa exchange was breached and has
+  closed, and since then a bridge following the market has quoted nothing,
+  because it read its price from Neoxa. It now reads NonKYC's BTCB2_BTC
+  order book, checks it against NonKYC's BTCB2_USDT book over the BTC
+  price, and quotes nothing while NonKYC's price is more than 10% from
+  CoinCodex's. Fiat amounts and the market rate that SHA256 invoice
+  payments are checked against come from NonKYC too (fiat from CoinCodex
+  while NonKYC cannot be read).
+
+  - Resized channels: after a resize that raises the channel reserve, a
+  peer that missed one message about the resize is no longer sent an error
+  for a payment the old reserve allows, and this node's own payments keep
+  both the old and the new reserve on the connection where it changes.
+  These follow the reserve rules agreed with the Core Lightning port.
+
+  - A new channel could be force closed after a reconnection: when
+  Lightning Fork's first update on it was a fee change and the connection
+  dropped at the wrong moment, it lost that update on restart and then
+  refused the peer's valid signature. Fixed from upstream LND, which rates
+  it critical.
+
+  - Channel backups use rclone 1.76.0, a security update: it stops
+  trusting a set of compromised certificate authorities and refuses a
+  redirect from HTTPS to plain HTTP.
+
+
+  From 0.21.8-beta-blake2b.24.1.0, if you are updating from an earlier
+  version:
 
   - Channels that stayed "opening" after their funding transaction
   confirmed, and force closes that stayed waiting after their closing

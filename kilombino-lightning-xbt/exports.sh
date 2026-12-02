@@ -161,6 +161,23 @@ export APP_LIGHTNING_XBT_SHA256_NODES="${lightning_fork_sha256_nodes}"
 unset -f lightning_fork_rpc_cred lightning_fork_sha256_add
 unset lightning_fork_sha256_nodes
 
+# The official Mempool app's Lightning tab (mempool-compat in
+# docker-compose.yml). That app reads only the official Lightning Node app
+# (id "lightning"), at its fixed address and folder, so this app stands in
+# there while Mempool is installed and the Lightning Node app is not. The
+# Lightning Node app counts as installed when umbreld lists it, or when its
+# folder holds its manifest: Docker alone makes that folder, empty, for
+# Mempool's mount, so the folder itself proves nothing.
+export APP_LIGHTNING_XBT_MEMPOOL_COMPAT="0"
+export APP_LIGHTNING_XBT_MEMPOOL_COMPAT_IP="10.21.21.9"
+export APP_LIGHTNING_XBT_MEMPOOL_LIGHTNING_DIR="${EXPORTS_APP_DIR:-/nonexistent}/data/mempool-compat/off"
+if lightning_fork_app_installed "mempool" \
+	&& ! echo "${lightning_fork_installed}" | grep -qxF "lightning" \
+	&& [[ ! -e "${EXPORTS_APP_DIR:-/nonexistent}/../lightning/umbrel-app.yml" ]]; then
+	export APP_LIGHTNING_XBT_MEMPOOL_COMPAT="1"
+	export APP_LIGHTNING_XBT_MEMPOOL_LIGHTNING_DIR="$(dirname "${EXPORTS_APP_DIR:-/nonexistent/x}" 2>/dev/null || true)/lightning"
+fi
+
 # umbreld sources several apps' exports in one shell; leave nothing behind
 # for the next one. Prefixed names, so nothing of another app's is touched.
 unset -f lightning_fork_app_installed

@@ -157,7 +157,7 @@ services:
   # exports.sh), the dashboard refuses one that follows the other chain, and
   # links otherwise fall back to mempool.guide.
   app:
-    image: ghcr.io/kilombino/umbrel-lightning-xbt:1.3.2-blake2b.24-xbt1@sha256:10c3eb254c849a5c7270fee4428d1cdcb868ce769fef17e1fc351632ff9565fb
+    image: ghcr.io/kilombino/umbrel-lightning-xbt:1.3.2-blake2b.24.4-xbt1@sha256:3fdd91a31756262a1a7d1c4a02afc121bf501bbf8c6d72ad432eb370999e9f98
     restart: on-failure
     volumes:
       - "${APP_LIGHTNING_XBT_NODE_DATA_DIR}:/data/.lnd"
@@ -239,7 +239,7 @@ services:
   # and a wallet on the LAN agree.
   lnd:
     hostname: "${DEVICE_DOMAIN_NAME}" # Needed so LND can generate a valid cert
-    image: paulscode/lightning-fork:0.21.8-beta-blake2b.24.1@sha256:d32697a6e2e75f427eb8ee5877a1e738292f35eb0970eb69e3e7e704bd3e2b59
+    image: paulscode/lightning-fork:0.21.8-beta-blake2b.24.4@sha256:b5ffccc0ae75650ab257644f68e472be5fb08c144c49d421964d8eaeb1088490
     command: "${APP_LIGHTNING_XBT_COMMAND}"
     user: 1000:1000
     restart: unless-stopped
@@ -365,6 +365,120 @@ services:
           fi
         done
         wait $$lnd
+
+  # The official Mempool app's Lightning tab. That app takes its Lightning
+  # node from the official Lightning Node app only, at fixed places: the
+  # files tls.cert and data/chain/bitcoin/mainnet/readonly.macaroon in
+  # app-data/lightning/data/lnd, and LND's REST API at 10.21.21.9:8080. Its
+  # exports.sh turns the tab on for any installed app whose id contains
+  # "lightning", this one included, so the tab showed and stayed empty, with
+  # Docker making that folder, empty, for its mount.
+  #
+  # While the official Mempool app is installed and the Lightning Node app is
+  # not (exports.sh decides; otherwise no container runs here), this answers
+  # at that address with this node's REST API, GET requests only, and keeps
+  # in that folder a certificate of its own for the address and a copy of
+  # this node's read-only macaroon. Nothing else of the wallet leaves this
+  # app. When files of the Lightning Node app itself appear there (it is
+  # being installed), it removes its copies and stops, freeing the address
+  # for it; this app's next start sees that app installed and runs nothing
+  # here. Mempool reads the files when it starts: restart it once after its
+  # first Lightning Node files appear.
+  mempool-compat:
+    image: ghcr.io/kilombino/umbrel-lightning-xbt:1.3.2-blake2b.24.4-xbt1@sha256:3fdd91a31756262a1a7d1c4a02afc121bf501bbf8c6d72ad432eb370999e9f98
+    restart: on-failure
+    deploy:
+      replicas: ${APP_LIGHTNING_XBT_MEMPOOL_COMPAT:-0}
+    volumes:
+      - "${APP_LIGHTNING_XBT_NODE_DATA_DIR}:/lnd:ro"
+      - "${APP_DATA_DIR}/data/mempool-compat:/compat"
+      - "${APP_LIGHTNING_XBT_MEMPOOL_LIGHTNING_DIR:-${APP_DATA_DIR}/data/mempool-compat/off}:/lightning-app"
+    environment:
+      COMPAT_IP: "${APP_LIGHTNING_XBT_MEMPOOL_COMPAT_IP:-10.21.21.9}"
+      LND_REST: "https://${APP_LIGHTNING_XBT_NODE_IP}:${APP_LIGHTNING_XBT_NODE_REST_PORT}"
+    entrypoint: ["node", "-e"]
+    command:
+      - |
+        const fs = require("fs"), https = require("https"), cp = require("child_process");
+        const env = process.env, ip = env.COMPAT_IP, up = new URL(env.LND_REST);
+        const C = "/compat", L = "/lnd", A = "/lightning-app";
+        const MAC = "data/chain/bitcoin/mainnet/readonly.macaroon";
+        const MARK = "data/lnd/.lightning-xbt-mirror";
+        const OURS = new Set(["data", "data/lnd", "data/lnd/tls.cert", MARK, "data/lnd/data",
+          "data/lnd/data/chain", "data/lnd/data/chain/bitcoin", "data/lnd/data/chain/bitcoin/mainnet",
+          "data/lnd/" + MAC]);
+        const log = (m) => console.log("mempool-compat: " + m);
+        const read = (f) => { try { return fs.readFileSync(f); } catch (e) { return null; } };
+        fs.mkdirSync(C, { recursive: true });
+        if (String(read(C + "/ip") || "").trim() !== ip || !read(C + "/tls.cert") || !read(C + "/tls.key")) {
+          cp.execFileSync("openssl", ["req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+            "-nodes", "-days", "36500", "-subj", "/CN=Lightning XBT for Mempool",
+            "-addext", "subjectAltName=IP:" + ip, "-keyout", C + "/tls.key", "-out", C + "/tls.cert"], { stdio: "ignore" });
+          fs.chmodSync(C + "/tls.key", 0o600);
+          fs.writeFileSync(C + "/ip", ip + "\n");
+          log("new certificate for " + ip);
+        }
+        const ourCert = read(C + "/tls.cert");
+        const walk = (d, pre, out) => {
+          for (const n of fs.readdirSync(d)) {
+            const rel = pre ? pre + "/" + n : n;
+            out.push(rel);
+            if (fs.lstatSync(d + "/" + n).isDirectory()) walk(d + "/" + n, rel, out);
+          }
+          return out;
+        };
+        // Everything made here belongs to uid 1000, as the Lightning Node app's own
+        // files do, so that app can use these folders if it is installed later.
+        const DIRS = ["data/lnd/data/chain/bitcoin/mainnet", "data/lnd/data/chain/bitcoin", "data/lnd/data/chain", "data/lnd/data"];
+        const put = (rel, buf) => {
+          const f = A + "/" + rel, cur = read(f);
+          if (cur && cur.equals(buf)) return;
+          fs.mkdirSync(f.slice(0, f.lastIndexOf("/")), { recursive: true });
+          for (const d of DIRS) { try { fs.chownSync(A + "/" + d, 1000, 1000); } catch (e) {} }
+          fs.writeFileSync(f + ".tmp", buf, { mode: 0o644 });
+          fs.chownSync(f + ".tmp", 1000, 1000);
+          fs.renameSync(f + ".tmp", f);
+          log("wrote " + rel);
+        };
+        const leave = (why) => {
+          log(why + "; removing this app's copies and stopping");
+          const drop = (rel, buf) => { const cur = read(A + "/" + rel); if (cur && (!buf || cur.equals(buf))) fs.unlinkSync(A + "/" + rel); };
+          try {
+            if (read(A + "/" + MARK)) {
+              drop("data/lnd/tls.cert", ourCert); drop("data/lnd/" + MAC, read(L + "/" + MAC)); drop(MARK, null);
+              for (const d of DIRS) { try { fs.rmdirSync(A + "/" + d); } catch (e) {} }
+            }
+          } catch (e) {}
+          process.exit(0);
+        };
+        const sync = () => {
+          let all;
+          try { all = walk(A, "", []); } catch (e) { return; }
+          const foreign = all.filter((e) => !OURS.has(e) && !e.endsWith(".tmp"));
+          if (foreign.length) leave("the Lightning Node app's folder holds " + foreign.slice(0, 3).join(", "));
+          put(MARK, Buffer.from("Copies made by Lightning XBT for the Mempool app's Lightning tab. Removed when the Lightning Node app is installed.\n"));
+          put("data/lnd/tls.cert", ourCert);
+          const mac = read(L + "/" + MAC);
+          if (mac) put("data/lnd/" + MAC, mac);
+        };
+        https.createServer({ key: read(C + "/tls.key"), cert: ourCert }, (req, res) => {
+          if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405); res.end(); return; }
+          const ca = read(L + "/tls.cert");
+          if (!ca) { res.writeHead(503); res.end(); return; }
+          const headers = Object.assign({}, req.headers);
+          delete headers.host;
+          const r = https.request({ host: up.hostname, port: up.port, path: req.url, method: req.method, headers,
+            ca, checkServerIdentity: () => undefined, timeout: 120000 }, (u) => { res.writeHead(u.statusCode, u.headers); u.pipe(res); });
+          r.on("timeout", () => r.destroy(new Error("timeout")));
+          r.on("error", () => { if (!res.headersSent) res.writeHead(502); res.end(); });
+          r.end();
+        }).listen(8080, "0.0.0.0", () => log("LND REST for Mempool on " + ip + ":8080"));
+        process.on("SIGTERM", () => process.exit(0));
+        sync();
+        setInterval(sync, 5000);
+    networks:
+      default:
+        ipv4_address: ${APP_LIGHTNING_XBT_MEMPOOL_COMPAT_IP:-10.21.21.9}
 
   tor:
     image: ghcr.io/getumbrel/tor:0.4.9.14@sha256:7663d18fe37b3edd97c859aa36bb5eeaa328d86c57729db0433dff430e8abd8d
