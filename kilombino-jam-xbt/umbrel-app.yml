@@ -4,7 +4,7 @@ manifestVersion: 1.3.0
 id: kilombino-jam-xbt
 category: bitcoin
 name: JoinBlaket
-version: "0.44.1-xbt1"
+version: "0.44.1-xbt2"
 tagline: CoinJoin on Bitcoin (BLAKE2b) with the Jam wallet
 description: >-
   JoinBlaket is JoinMarket-NG built for the Bitcoin (BLAKE2b) chain, with the
@@ -57,11 +57,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  JoinBlaket 0.44.1-xbt1, on JoinMarket-NG 0.44.1. Safer CoinJoins: makers
-  refuse transactions with a locktime far in the future or a relative
-  locktime, and takers drop makers that declare your own coins or reuse an
-  address. Fidelity bonds are still checked on your own Bitcoin BLAKE2b node.
-  Confirmed CoinJoins now appear in the wallet history. New JoinBlaket icon.
-  Your wallets are kept. Jam v2.0.0-beta.4-xbt10.
+  JoinBlaket 0.44.1-xbt2. A maker that starts Earn now shows its fidelity
+  bond in the order book within a minute (it could show 0 until Earn was
+  restarted). No more "DENIED listunspent" lines in the log. Your wallets are
+  kept. JoinMarket-NG 0.44.1 and Jam v2.0.0-beta.4-xbt10, unchanged.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
