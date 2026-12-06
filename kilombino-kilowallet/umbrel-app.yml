@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.12.0"
+version: "0.12.1"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -94,15 +94,12 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  🤖 ROBLO: Roblosats inside the wallet, as Kilowallet 1.7.0's ROBLO tab. Make
-  and take orders, chat and handle disputes; on-chain bonds and deposits are
-  paid from this wallet (the coordinator's address and amount fixed, your
-  password asked) and your payout, refund and bond-return addresses come from
-  it. Roblosats always goes through Umbrel's Tor here, with a circuit per robot.
-  This app has no Lightning node: Lightning bonds and escrows are paid from
-  another wallet (the invoice and its QR are shown) and the payout invoice is
-  pasted. Your robots are kept encrypted in the app's data, opened only by your
-  wallet's password; keep your Garage Key as well. Roblosats client
-  v0.9.17-kw8 (server 0.12.0).
+  PAY THROUGH JOINBLAKET now pays P2WSH (the long bc1q), Taproot (bc1p), P2SH
+  (3…) and P2PKH (1…) addresses, as JoinMarket-NG does; such a payment output
+  stands out among the CoinJoin's single-key bc1q outputs, so the page warns and
+  asks before the round. Silent payments and user@domain names are still not
+  accepted. Kilowallet 1.7.1 inside: change past the old scan window is found
+  and a send no longer reuses a change address; the price feed switch; Roblosats
+  client v0.9.17-kw9 (server 0.12.1).
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
