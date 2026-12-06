@@ -8,7 +8,7 @@ implements:
   - paulscode-electrs-pruned
 category: bitcoin
 name: Electrs Pruned (Kilombino)
-version: "0.11.1.19"
+version: "0.11.1.21"
 tagline: A second Electrum server, for your pruned node
 description: >-
   Paul Lamb's Electrs Pruned (github.com/paulscode/umbrel-store), copied for
@@ -89,9 +89,14 @@ description: >-
     APP_KILOMBINO_ELECTRS_PRUNED_SERVER_IP and _SERVER_PORT.
 
   - Wallets on your LAN: point an Electrum-compatible wallet at your Umbrel's
-    address on port 50601. The official Electrs app keeps 50001 and Paul's
-    Electrs Pruned 50201, so all of them can be installed and connected to at
-    once.
+    address on port 50601, or on port 50602 over SSL. The official Electrs app
+    keeps 50001 and Paul's Electrs Pruned 50201/50202, so all of them can be
+    installed and connected to at once.
+
+  - Wallets anywhere: connect over Tor to the onion address shown on the app's
+    page, port 50001. Keep that address to your own wallets: a query reaching
+    far back into pruned history makes your node fetch old blocks, and slows the
+    server for everyone until it finishes.
 developer: Paul Lamb (Electrs Pruned), packaged by Kilombino
 website: https://github.com/paulscode/electrs-pruned
 dependencies:
@@ -109,7 +114,38 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Paul Lamb's Electrs Pruned 0.11.1.19, a security update. Paul's notes follow.
+  Paul Lamb's Electrs Pruned 0.11.1.21: reachable over Tor and over SSL. Paul's
+  notes follow.
+
+
+  Reachable over Tor and over SSL. The app's page now shows an onion address for
+  connecting a wallet from anywhere, and port 50602 serves the same Electrum
+  server over SSL beside the plaintext 50601, with the certificate's fingerprint
+  on the page to check against what your wallet shows. Keep the onion address to
+  your own wallets.
+
+
+  Survives the node pruning blocks while Electrs is reading them, which on a
+  small prune target could stall indexing for good or stop it with "got
+  unexpected block". A wallet that disconnects in the middle of a slow lookup no
+  longer holds up every other wallet and the indexer, and stopping the app no
+  longer waits for one. An archival pruned-block helper is now used for the
+  blocks it has even when its chain ends below this node's prune height.
+  Nothing is reindexed.
+
+
+  FROM 0.11.1.20:
+
+
+  Shows unconfirmed transactions again when the Bitcoin node is Bitcoin Core 32.
+  Core 32 no longer reports one field of its mempool entries that Electrs
+  required, so Electrs dropped every entry and wallets saw an empty mempool: no
+  unconfirmed payments and no fee estimates from it. Electrs now reads only the
+  fields it uses. Bitcoin Knots nodes were not affected, and nothing is
+  reindexed.
+
+
+  FROM 0.11.1.19:
 
 
   The proxy inside this app is now v0.8.4-blake2b.1, built on btc-rpc-proxy

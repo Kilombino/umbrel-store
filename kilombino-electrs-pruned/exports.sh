@@ -14,10 +14,21 @@
 export APP_KILOMBINO_ELECTRS_PRUNED_WEB_IP="10.21.22.102"
 export APP_KILOMBINO_ELECTRS_PRUNED_SERVER_IP="10.21.21.102"
 export APP_KILOMBINO_ELECTRS_PRUNED_PROXY_IP="10.21.21.103"
+# The TLS port and the Tor hidden service (Paul's umbrel-store#1). .104 and .105,
+# next to this app's others and free among the official apps and the stores above.
+export APP_KILOMBINO_ELECTRS_PRUNED_TOR_IP="10.21.21.104"
+export APP_KILOMBINO_ELECTRS_PRUNED_TLS_IP="10.21.21.105"
 
 # Electrum protocol port (plaintext TCP) served on the internal network.
 # Dependent apps should connect to ${SERVER_IP}:${SERVER_PORT}.
 export APP_KILOMBINO_ELECTRS_PRUNED_SERVER_PORT="50001"
+
+# The Electrum hidden service's address, for any app that wants to show it. `2>/dev/null || echo`
+# because the file does not exist until tor has run once, and this file runs under strict mode.
+# The connect page does not use this: it reads the address tor copies out (docker-compose.yml).
+electrs_pruned_onion_file="${EXPORTS_TOR_DATA_DIR:-/nonexistent}/app-kilombino-electrs-pruned-rpc/hostname"
+export APP_KILOMBINO_ELECTRS_PRUNED_RPC_HIDDEN_SERVICE="$(cat "${electrs_pruned_onion_file}" 2>/dev/null || echo "notyetset.onion")"
+unset electrs_pruned_onion_file
 
 # The block-fetching proxy's RPC port. Exported because it is a working
 # bitcoind-compatible RPC endpoint for a pruned node: it answers getblock for
@@ -52,7 +63,7 @@ export APP_KILOMBINO_ELECTRS_PRUNED_BACKEND_P2P_PORT="${APP_BITCOIN_P2P_WHITEBIN
 # assignment, the same as Paul's Fulcrum Pruned does it: when Paul's Electrs
 # Pruned itself was selected, its exports are the ones that count, and these fill
 # only what is still unset.
-for var in WEB_IP SERVER_IP PROXY_IP SERVER_PORT PROXY_PORT BACKEND_P2P_PORT; do
+for var in WEB_IP SERVER_IP PROXY_IP TOR_IP TLS_IP SERVER_PORT PROXY_PORT BACKEND_P2P_PORT RPC_HIDDEN_SERVICE; do
     electrs_var="APP_ELECTRS_PRUNED_${var}"
     kilombino_var="APP_KILOMBINO_ELECTRS_PRUNED_${var}"
     export "$electrs_var"="${!electrs_var:=${!kilombino_var}}"
