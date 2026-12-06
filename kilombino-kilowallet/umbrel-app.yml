@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.11.3"
+version: "0.12.0"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -94,18 +94,15 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  As Kilowallet 1.7.0: the balance reads in sats (exact, the default) or in
-  BTC, with a sats/BTC switch next to it and the other unit underneath, on the
-  BTC and Ark cards; the choice is kept in your browser.
-
-
-  From 0.11.2:
-
-
-  Coins mixed by another device, such as Kilowallet on your phone in a
-  Kilojoin round, now show as mixed here too: the server recognises them from
-  the round's transaction on the chain, and the send warning about mixing them
-  with other coins takes them into account. In the movements, a send shows
-  what went to the recipient and the network fee apart (as Kilowallet 1.6.6).
+  🤖 ROBLO: Roblosats inside the wallet, as Kilowallet 1.7.0's ROBLO tab. Make
+  and take orders, chat and handle disputes; on-chain bonds and deposits are
+  paid from this wallet (the coordinator's address and amount fixed, your
+  password asked) and your payout, refund and bond-return addresses come from
+  it. Roblosats always goes through Umbrel's Tor here, with a circuit per robot.
+  This app has no Lightning node: Lightning bonds and escrows are paid from
+  another wallet (the invoice and its QR are shown) and the payout invoice is
+  pasted. Your robots are kept encrypted in the app's data, opened only by your
+  wallet's password; keep your Garage Key as well. Roblosats client
+  v0.9.17-kw8 (server 0.12.0).
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store

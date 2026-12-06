@@ -5,9 +5,13 @@ services:
     environment:
       APP_HOST: kilombino-kilowallet_web_1
       APP_PORT: 8080
+      # ROBLO: the Roblosats client's own files (public, the published client) load into a
+      # sandboxed iframe that has no origin of its own, so they can't carry the proxy's login
+      # cookie. The page itself and every call of the wallet still need it.
+      PROXY_AUTH_WHITELIST: "/roblo/static/*"
 
   web:
-    image: ghcr.io/kilombino/kilowallet-server:0.11.3@sha256:2bef32827bf704fe9036d837b2976a8dc5cf9c32370ce667c0a735077dbb8792
+    image: ghcr.io/kilombino/kilowallet-server:0.12.0@sha256:9d3f9e929181b327a01474bbab68894347ddd481c860e24d0829896b4e66b11c
     user: "1000:1000"
     restart: on-failure
     # A coinjoin round or the Ark engine may be writing its state when stopped.
