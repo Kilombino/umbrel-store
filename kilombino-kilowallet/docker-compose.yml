@@ -7,7 +7,7 @@ services:
       APP_PORT: 8080
 
   web:
-    image: ghcr.io/kilombino/kilowallet-server:0.11.2@sha256:f35b9b9303326383c8aa328a893bb9b7892f82f3f1c7bfdc5b27a8e7a257856c
+    image: ghcr.io/kilombino/kilowallet-server:0.11.3@sha256:2bef32827bf704fe9036d837b2976a8dc5cf9c32370ce667c0a735077dbb8792
     user: "1000:1000"
     restart: on-failure
     # A coinjoin round or the Ark engine may be writing its state when stopped.

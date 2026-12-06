@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.11.2"
+version: "0.11.3"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -94,6 +94,14 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  As Kilowallet 1.7.0: the balance reads in sats (exact, the default) or in
+  BTC, with a sats/BTC switch next to it and the other unit underneath, on the
+  BTC and Ark cards; the choice is kept in your browser.
+
+
+  From 0.11.2:
+
+
   Coins mixed by another device, such as Kilowallet on your phone in a
   Kilojoin round, now show as mixed here too: the server recognises them from
   the round's transaction on the chain, and the send warning about mixing them
