@@ -4,7 +4,7 @@ manifestVersion: 1.3.0
 id: kilombino-jam-xbt
 category: bitcoin
 name: JoinBlaket
-version: "0.44.1-xbt4"
+version: "0.44.1-xbt5"
 tagline: CoinJoin on Bitcoin (BLAKE2b) with the Jam wallet
 description: >-
   JoinBlaket is JoinMarket-NG built for the Bitcoin (BLAKE2b) chain, with the
@@ -57,11 +57,13 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  JoinBlaket 0.44.1-xbt4. The Earn page has a switch, "Resume Earn
-  automatically after a restart" (on by default), usable with Earn stopped or
-  running. On: if Earn is on, it starts again by itself after a restart or an
-  update once you unlock the wallet, and a maker that fails is started again.
-  Off: neither. Stop turns Earn off; your password is never stored. Your
-  wallets are kept. JoinMarket-NG 0.44.1, Jam v2.0.0-beta.4-xbt12.
+  JoinBlaket 0.44.1-xbt5. The Earn page has a new switch, "Allow combining
+  jar 0 (Apricot) deposits in one CoinJoin", off by default. On, your offer
+  can use all of Apricot instead of only its largest deposit, but a large
+  CoinJoin may combine several of your deposits and show they have the same
+  owner; moving deposits to other jars with CoinJoins first is safer. Off, the
+  page shows how much the jar 0 rule keeps out of your offer. A change made
+  while Earn runs applies the next time Earn starts. Your wallets are kept.
+  JoinMarket-NG 0.44.1, Jam v2.0.0-beta.4-xbt13.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
