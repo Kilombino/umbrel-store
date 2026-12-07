@@ -2,7 +2,7 @@ manifestVersion: 2
 id: kilombino-roblosats
 category: bitcoin
 name: Roblosats
-version: "0.9.17"
+version: "0.9.18"
 tagline: Simple and private P2P exchange for Bitcoin (BLAKE2b)
 description: >-
   Roblosats is RoboSats for the Bitcoin BLAKE2b chain (BTC): a simple and
@@ -34,6 +34,12 @@ description: >-
   Lightning Fork with ThunderHub XBT, or any wallet that pays BLAKE2b
   Lightning invoices).
 releaseNotes: >-
+  Roblosats 0.9.18: search (go to an order by its link) is always on screen,
+  on every page: a Search tab in the bottom bar on wide screens and a search
+  button at the top on phones. The depth chart says "No orders found" on an
+  empty book, and the amount fields explain why they turn red.
+
+
   Roblosats 0.9.17: signed actions (security fix): every write your robot
   makes is signed with its own key and bound to its coordinator, so the token
   every coordinator sees can no longer be used to act as your robot. Spamcoin
