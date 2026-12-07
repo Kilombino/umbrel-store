@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.13.0"
+version: "0.13.1"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -108,15 +108,10 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Three wallets at once, as the app: HOT, WATCH and JM (your Jam/JoinMarket
-  wallet, read-only) under the same password, with a switch at the top; add the
-  missing ones from there. JM shows the five jars and their coins, the
-  movements of the jars you open, what it earned as a maker and your fidelity
-  bonds (state, unlock date, value), with alerts before and when a bond unlocks
-  and when it no longer counts. Your wallet from an earlier version stays as it
-  was (a watch-only one becomes WATCH). ROBLO pays from the hot wallet; its
-  addresses come from the wallet on screen. Pruned nodes: no txindex needed, and
-  a restored or watched wallet now also finds coins older than the node's kept
-  blocks (server 0.13.0).
+  ROBLO: the order search is always on screen, a Search tab in the bottom bar on
+  wide screens and a search button next to the notifications on phones, on every
+  page; the top bar stays above a page taller than the screen, so its buttons
+  are never covered. Kilowallet 1.7.2 inside, Roblosats client v0.9.17-kw10
+  (server 0.13.1).
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
