@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.13.2"
+version: "0.13.3"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -108,13 +108,14 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Coinjoin: FREE MY COIN on a round that stopped after you signed (its creator
-  called it off, or the time to sign ended without every signature). The card
-  says what happened, how many signatures arrived, and that your coin is safe
-  but held; after you confirm, it stops being held and you can spend it.
-  Nothing is sent, and the round's transaction only pays to your own addresses.
-  A pool waiting for people shows its minimum instead of "closes at", and a
-  round in a block says "Waiting for 6 confirmations". Kilowallet 1.7.4 inside
-  (server 0.13.2).
+  Four tabs under RECEIVE and SEND, as in Kilowallet 1.7.5: ACTIVITY (your
+  movements), COINS (every coin with its address and confirmations), MINED
+  (mined rewards still maturing: n of M confirmations, the exact share, a bar
+  that always shows what is still to go, and when each can be spent; nearest
+  or farthest first) and ADDRESSES (every address in derivation order, used or
+  not, with its balance, then unused ones to receive on). ACTIVITY, COINS and
+  MINED show their count. The note on maturing mined rewards and the
+  unconfirmed line follow the sats/BTC switch. Kilowallet 1.7.5 inside (server
+  0.13.3).
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
