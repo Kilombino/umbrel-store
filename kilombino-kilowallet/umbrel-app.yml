@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.13.3"
+version: "0.13.4"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -108,14 +108,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Four tabs under RECEIVE and SEND, as in Kilowallet 1.7.5: ACTIVITY (your
-  movements), COINS (every coin with its address and confirmations), MINED
-  (mined rewards still maturing: n of M confirmations, the exact share, a bar
-  that always shows what is still to go, and when each can be spent; nearest
-  or farthest first) and ADDRESSES (every address in derivation order, used or
-  not, with its balance, then unused ones to receive on). ACTIVITY, COINS and
-  MINED show their count. The note on maturing mined rewards and the
-  unconfirmed line follow the sats/BTC switch. Kilowallet 1.7.5 inside (server
-  0.13.3).
+  COINS groups the coins of one address again, as in Kilowallet 1.7.6: one row
+  with the address, how many coins, their total and their confirmations; tap it
+  to open the coins one by one. In ADDRESSES an address with several coins opens
+  to them the same way. Kilowallet 1.7.6 inside (server 0.13.4).
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
