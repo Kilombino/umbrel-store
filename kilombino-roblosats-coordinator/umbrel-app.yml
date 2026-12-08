@@ -2,7 +2,7 @@ manifestVersion: 1.3.0
 id: kilombino-roblosats-coordinator
 category: bitcoin
 name: Roblosats Coordinator
-version: "0.9.17.3"
+version: "0.9.17.4"
 tagline: Run your own Roblosats coordinator on Bitcoin (BLAKE2b)
 description: >-
   Run a coordinator of Roblosats, the P2P exchange of the Bitcoin BLAKE2b
@@ -33,9 +33,11 @@ description: >-
   later, which is the release that follows the BLAKE2b chain past block
   979,919. Knots (BLAKE2b) Companion (PaulsCode.Com store), Bitcoin Knots
   (this store or the Horizon BTC store) or Umbrel's Bitcoin Node when it
-  runs such a Knots: pick it for this app in Umbrel, it need not be the one
-  Lightning Fork uses. Bitcoin Core and nodes of the SHA-256 chain do not
-  work: the app's page checks the chain and says so.
+  runs such a Knots. The app uses the one installed (Knots (BLAKE2b)
+  Companion first if there are several) and keeps the node it runs on while
+  that stays installed; to use another, pick it for this app in Umbrel. It
+  need not be the one Lightning Fork uses. Bitcoin Core and nodes of the
+  SHA-256 chain do not work: the app's page checks the chain and says so.
 
 
   OPTIONAL: ON-CHAIN ESCROW
@@ -77,6 +79,16 @@ description: >-
   https://github.com/Kilombino/roblosats-deploy/blob/roblosats/COORDINATOR.md
   first.
 releaseNotes: >-
+  0.9.17.4: the Bitcoin node is detected. Without a Knots app picked for
+  this app in Umbrel, it uses the one installed: Knots (BLAKE2b) Companion,
+  Bitcoin Knots from this store, Bitcoin Knots from the Horizon BTC store or
+  Umbrel's Bitcoin Node, in that order if there are several. Once running on
+  a node it keeps it while that stays installed, so installing another node
+  later does not move it (an update from 0.9.17.3 keeps the node it was
+  using). A Knots app picked in Umbrel is still used as before. Same
+  Roblosats 0.9.17-1.
+
+
   0.9.17.3: any Bitcoin Knots 29.4.3 or later on the BLAKE2b chain can be
   this app's Bitcoin node, not only Knots (BLAKE2b) Companion: Bitcoin Knots
   from this store or the Horizon BTC store, or Umbrel's Bitcoin Node running

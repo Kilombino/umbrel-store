@@ -26,7 +26,7 @@ x-roblosats: &roblosats
     # The recommended settings (Kilobot's), the app's own: replaced on every update.
     - path: ${APP_DATA_DIR}/app/defaults.env
       required: false
-    # 0.9.17.3: the Bitcoin node picked for this app, written by hooks/pre-start on every start.
+    # 0.9.17.3: the Bitcoin node of this app (picked or detected), written by hooks/pre-start on every start.
     - path: ${APP_DATA_DIR}/app/node.env
       required: false
     # The user's own file, over them (older installs kept their settings here).
@@ -187,7 +187,7 @@ services:
     environment:
       <<: *env
       PANEL_PLATFORM: umbrel
-      APP_VERSION: "0.9.17.3"
+      APP_VERSION: "0.9.17.4"
       # The admin login that a restored database is given (the password Umbrel shows).
       ADMIN_PASSWORD: "${APP_PASSWORD}"
     volumes:

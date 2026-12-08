@@ -86,27 +86,91 @@ printf '%s\n' "${P}" > "${APP_DATA_DIR}/app/own-pubkey.txt.tmp"
 chmod 644 "${APP_DATA_DIR}/app/own-pubkey.txt.tmp"
 mv -f "${APP_DATA_DIR}/app/own-pubkey.txt.tmp" "${APP_DATA_DIR}/app/own-pubkey.txt"
 
-# 0.9.17.3: the Bitcoin node is the app picked for this app's "bitcoin" dependency, any Bitcoin Knots
-# 29.4.3 or later on the BLAKE2b chain. Umbrel sources the exports of every app this one depends on,
-# Lightning Fork's own node included, so APP_BITCOIN_* can belong to another app than the one picked
-# here (the first one sourced keeps it). Read the pick from this app's settings.yml and take that
-# app's own variables; APP_BITCOIN_* only for the official app or one this list does not know.
+# 0.9.17.3/0.9.17.4: the Bitcoin node, any Bitcoin Knots 29.4.3 or later on the BLAKE2b chain.
+# - Picked: a Knots app chosen for this app's "bitcoin" dependency in Umbrel (settings.yml), while it
+#   is installed. Umbrel stores "bitcoin" there by default, so "bitcoin" counts as no pick.
+# - Detected otherwise: the node this app last ran with (data/node-last; coming from 0.9.17.3, the
+#   app named in its app/node.env) while it is installed, so installing another node later never
+#   moves a running coordinator (its on-chain escrow wallet lives on its node); else the first installed of Knots (BLAKE2b) Companion, Bitcoin Knots of
+#   this store, Horizon's Bitcoin Knots, Umbrel's Bitcoin Node; else Umbrel's Bitcoin Node.
+# Umbrel sources the exports of every app this one depends on, Lightning Fork's own node included,
+# so APP_BITCOIN_* can belong to another app, and a detected node's exports are not sourced at all:
+# its variables come from its own exports.sh, sourced in a clean subshell as Umbrel would. The
+# environment is used as it is only for a picked node. The page checks the chain (block 979,920).
 # Written to app/node.env (an env_file of the compose), never to data/.
+UROOT="${APP_DATA_DIR%/app-data/*}"
+node_order="paulscode-knots-blake2b kilombino-bitcoin-knots btc-bitcoinknots bitcoin"
+node_prefix() {
+  case "$1" in
+    paulscode-knots-blake2b) echo KNOTS_BLAKE2B ;;
+    kilombino-bitcoin-knots) echo KILOMBINO_KNOTS ;;
+    btc-bitcoinknots) echo BITCOIN_KNOTS ;;
+    *) echo BITCOIN ;;
+  esac
+}
+node_installed() {
+  [ -n "$1" ] && [ -f "${UROOT}/app-data/$1/umbrel-app.yml" ] || return 1
+  # umbrel.yaml lists the installed apps; an app-data directory alone can be a leftover.
+  # Without yq or a readable list, the directory is enough.
+  local apps=""
+  if [ -f "${UROOT}/umbrel.yaml" ] && command -v yq >/dev/null 2>&1; then
+    apps="$(yq e '.apps[]' "${UROOT}/umbrel.yaml" 2>/dev/null || true)"
+  fi
+  [ -z "${apps}" ] && return 0
+  printf '%s\n' "${apps}" | grep -qxF "$1"
+}
 pick="$(awk '/^dependencies:/ { d = 1; next } d && /^[^[:space:]]/ { d = 0 }
   d && $1 == "bitcoin:" { gsub(/["\047]/, "", $2); print $2; exit }' "${APP_DATA_DIR}/settings.yml" 2>/dev/null || true)"
-case "${pick}" in
-  paulscode-knots-blake2b) pre=KNOTS_BLAKE2B ;;
-  kilombino-bitcoin-knots) pre=KILOMBINO_KNOTS ;;
-  btc-bitcoinknots) pre=BITCOIN_KNOTS ;;
-  *) pre=BITCOIN ;;
-esac
-v() { eval "printf '%s' \"\${APP_${pre}_$1:-}\""; }
-if [ -z "$(v NODE_IP)" ] || [ -z "$(v RPC_PORT)" ]; then pre=BITCOIN; fi
-q() { printf "'%s'" "$(v "$1" | sed "s/'//g")"; }
+last="$(head -n1 "${D}/node-last" 2>/dev/null | tr -cd 'a-z0-9-' || true)"
+# Coming from 0.9.17.3 (no node-last yet): the node it used, from the node.env it wrote.
+if [ -z "${last}" ]; then
+  last="$(sed -n "s/^NODE_BITCOIN_APP='\([a-z0-9-]*\)'$/\1/p" "${APP_DATA_DIR}/app/node.env" 2>/dev/null | head -n1 || true)"
+fi
+node="" how=""
+if [ -n "${pick}" ] && [ "${pick}" != bitcoin ] && node_installed "${pick}"; then
+  node="${pick}" how=picked
+else
+  case " ${node_order} " in *" ${last} "*) node_installed "${last}" && node="${last}" ;; esac
+  if [ -z "${node}" ]; then
+    for a in ${node_order}; do node_installed "${a}" && { node="${a}"; break; }; done
+  fi
+  node="${node:-bitcoin}" how=detected
+fi
+pre="$(node_prefix "${node}")"
+printf '%s\n' "${node}" > "${D}/node-last.tmp" && mv -f "${D}/node-last.tmp" "${D}/node-last"
+# NODE_IP, RPC_PORT, RPC_USER, RPC_PASS of app $1 (prefix $2) from its exports.sh, one per line.
+node_exports() {
+  local dir="${UROOT}/app-data/$1"
+  [ -f "${dir}/exports.sh" ] || return 0
+  (
+    set +eu
+    for x in $(compgen -v APP_); do unset "${x}" 2>/dev/null; done
+    EXPORTS_APP_ID="$1" EXPORTS_APP_DIR="${dir}" EXPORTS_APP_DATA_DIR="${dir}/data"
+    EXPORTS_TOR_DATA_DIR="${UROOT}/tor/data"
+    . "${dir}/exports.sh" >/dev/null 2>&1
+    for k in NODE_IP RPC_PORT RPC_USER RPC_PASS; do
+      eval "printf '%s=%s\n' \"\${k}\" \"\${APP_${2}_${k}:-}\""
+    done
+  ) 2>/dev/null || true
+}
+declare -A nv=()
+if [ "${how}" = picked ] && [ "${pre}" != BITCOIN ]; then
+  for k in NODE_IP RPC_PORT RPC_USER RPC_PASS; do eval "nv[\${k}]=\"\${APP_${pre}_${k}:-}\""; done
+fi
+if [ -z "${nv[NODE_IP]:-}" ] || [ -z "${nv[RPC_PORT]:-}" ]; then
+  while IFS='=' read -r k val; do [ -n "${k}" ] && nv["${k}"]="${val}"; done < <(node_exports "${node}" "${pre}")
+fi
+# Last resort, as before 0.9.17.4: the environment, the node's own variables, then APP_BITCOIN_*.
+if [ -z "${nv[NODE_IP]:-}" ] || [ -z "${nv[RPC_PORT]:-}" ]; then
+  p2="${pre}"
+  eval "[ -n \"\${APP_${p2}_NODE_IP:-}\" ] && [ -n \"\${APP_${p2}_RPC_PORT:-}\" ]" || p2=BITCOIN
+  for k in NODE_IP RPC_PORT RPC_USER RPC_PASS; do eval "nv[\${k}]=\"\${APP_${p2}_${k}:-}\""; done
+fi
+q() { printf "'%s'" "$(printf '%s' "${nv[$1]:-}" | sed "s/'//g")"; }
 umask 077
 {
-  echo "# Written by hooks/pre-start on every start: the Bitcoin node picked for this app (${pick:-bitcoin})."
-  echo "NODE_BITCOIN_APP='${pick:-bitcoin}'"
+  echo "# Written by hooks/pre-start on every start: the Bitcoin node of this app (${node}, ${how})."
+  echo "NODE_BITCOIN_APP='${node}'"
   echo "NODE_BITCOIN_IP=$(q NODE_IP)"
   echo "NODE_BITCOIN_PORT=$(q RPC_PORT)"
   echo "NODE_BITCOIN_USER=$(q RPC_USER)"
