@@ -7,7 +7,7 @@ services:
       APP_PORT: 7160
 
   web:
-    image: ghcr.io/kilombino/mrr-command-center:1.6.8@sha256:cdbc7aaa2948cd34cbf9561263ad287affdc04dca85739e348ca672fc36aa457
+    image: ghcr.io/kilombino/mrr-command-center:1.6.9@sha256:5567247634e4f1b8e7e1ad624fc077ad3975b7508af040655de2251f18372db1
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 20s

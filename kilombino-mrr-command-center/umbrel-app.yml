@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.6.8"
+version: "1.6.9"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -85,6 +85,14 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.6.9: new page order (comparison, market, finished rentals, active rentals,
+  gateways, ASICs, alerts, automatic rentals, logs); every section folds and
+  all start closed except the market. The cheap-hashrate alerts take the
+  filters of the automatic rentals (minimum RPI, price, per-hour maximum, TH/s
+  and hours ranges, 24 h and 30 min performance, regions; empty = no filter);
+  new rigs without RPI are left out unless ticked. The Telegram box of the
+  price alerts saves itself and the refresh no longer unticks it.
+
   1.6.8: the cheap-hashrate alerts card has "Probar Nostr" and "Probar
   Telegram", which test each channel on its own.
 
