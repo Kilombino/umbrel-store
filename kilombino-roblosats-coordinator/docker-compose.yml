@@ -26,6 +26,9 @@ x-roblosats: &roblosats
     # The recommended settings (Kilobot's), the app's own: replaced on every update.
     - path: ${APP_DATA_DIR}/app/defaults.env
       required: false
+    # 0.9.17.3: the Bitcoin node picked for this app, written by hooks/pre-start on every start.
+    - path: ${APP_DATA_DIR}/app/node.env
+      required: false
     # The user's own file, over them (older installs kept their settings here).
     - path: ${APP_DATA_DIR}/data/settings.env
       required: false
@@ -44,21 +47,9 @@ x-roblosats: &roblosats
     SKIP_COLLECT_STATIC: "true"
     LNVENDOR: LND
     LND_GRPC_HOST: "${APP_LIGHTNING_XBT_NODE_IP:-${APP_LIGHTNING_FORK_NODE_IP:-127.0.0.1}}:${APP_LIGHTNING_XBT_NODE_GRPC_PORT:-${APP_LIGHTNING_FORK_NODE_GRPC_PORT:-10010}}"
-    # The node is whichever app the user picked for the "bitcoin" dependency, as Lightning Fork
-    # does (Knots (BLAKE2b) Companion, or Bitcoin Knots 29.4.1 or later): run.sh takes the first
-    # set with an address and a port.
-    NODE_KNOTS_BLAKE2B_IP: "${APP_KNOTS_BLAKE2B_NODE_IP:-}"
-    NODE_KNOTS_BLAKE2B_PORT: "${APP_KNOTS_BLAKE2B_RPC_PORT:-}"
-    NODE_KNOTS_BLAKE2B_USER: "${APP_KNOTS_BLAKE2B_RPC_USER:-}"
-    NODE_KNOTS_BLAKE2B_PASS: "${APP_KNOTS_BLAKE2B_RPC_PASS:-}"
-    NODE_BITCOIN_KNOTS_IP: "${APP_BITCOIN_KNOTS_NODE_IP:-}"
-    NODE_BITCOIN_KNOTS_PORT: "${APP_BITCOIN_KNOTS_RPC_PORT:-}"
-    NODE_BITCOIN_KNOTS_USER: "${APP_BITCOIN_KNOTS_RPC_USER:-}"
-    NODE_BITCOIN_KNOTS_PASS: "${APP_BITCOIN_KNOTS_RPC_PASS:-}"
-    NODE_BITCOIN_IP: "${APP_BITCOIN_NODE_IP:-}"
-    NODE_BITCOIN_PORT: "${APP_BITCOIN_RPC_PORT:-}"
-    NODE_BITCOIN_USER: "${APP_BITCOIN_RPC_USER:-}"
-    NODE_BITCOIN_PASS: "${APP_BITCOIN_RPC_PASS:-}"
+    # The Bitcoin node (NODE_BITCOIN_*) comes from app/node.env: hooks/pre-start writes there the
+    # address and credentials of the app picked for this app's "bitcoin" dependency (any Bitcoin
+    # Knots 29.4.3 or later on the BLAKE2b chain), which may not be Lightning Fork's node.
     REDIS_URL: redis://127.0.0.1:6379/1
     POSTGRES_DB: roblosats
     POSTGRES_USER: roblosats
@@ -196,7 +187,7 @@ services:
     environment:
       <<: *env
       PANEL_PLATFORM: umbrel
-      APP_VERSION: "0.9.17.2"
+      APP_VERSION: "0.9.17.3"
       # The admin login that a restored database is given (the password Umbrel shows).
       ADMIN_PASSWORD: "${APP_PASSWORD}"
     volumes:

@@ -85,3 +85,33 @@ esac
 printf '%s\n' "${P}" > "${APP_DATA_DIR}/app/own-pubkey.txt.tmp"
 chmod 644 "${APP_DATA_DIR}/app/own-pubkey.txt.tmp"
 mv -f "${APP_DATA_DIR}/app/own-pubkey.txt.tmp" "${APP_DATA_DIR}/app/own-pubkey.txt"
+
+# 0.9.17.3: the Bitcoin node is the app picked for this app's "bitcoin" dependency, any Bitcoin Knots
+# 29.4.3 or later on the BLAKE2b chain. Umbrel sources the exports of every app this one depends on,
+# Lightning Fork's own node included, so APP_BITCOIN_* can belong to another app than the one picked
+# here (the first one sourced keeps it). Read the pick from this app's settings.yml and take that
+# app's own variables; APP_BITCOIN_* only for the official app or one this list does not know.
+# Written to app/node.env (an env_file of the compose), never to data/.
+pick="$(awk '/^dependencies:/ { d = 1; next } d && /^[^[:space:]]/ { d = 0 }
+  d && $1 == "bitcoin:" { gsub(/["\047]/, "", $2); print $2; exit }' "${APP_DATA_DIR}/settings.yml" 2>/dev/null || true)"
+case "${pick}" in
+  paulscode-knots-blake2b) pre=KNOTS_BLAKE2B ;;
+  kilombino-bitcoin-knots) pre=KILOMBINO_KNOTS ;;
+  btc-bitcoinknots) pre=BITCOIN_KNOTS ;;
+  *) pre=BITCOIN ;;
+esac
+v() { eval "printf '%s' \"\${APP_${pre}_$1:-}\""; }
+if [ -z "$(v NODE_IP)" ] || [ -z "$(v RPC_PORT)" ]; then pre=BITCOIN; fi
+q() { printf "'%s'" "$(v "$1" | sed "s/'//g")"; }
+umask 077
+{
+  echo "# Written by hooks/pre-start on every start: the Bitcoin node picked for this app (${pick:-bitcoin})."
+  echo "NODE_BITCOIN_APP='${pick:-bitcoin}'"
+  echo "NODE_BITCOIN_IP=$(q NODE_IP)"
+  echo "NODE_BITCOIN_PORT=$(q RPC_PORT)"
+  echo "NODE_BITCOIN_USER=$(q RPC_USER)"
+  echo "NODE_BITCOIN_PASS=$(q RPC_PASS)"
+} > "${APP_DATA_DIR}/app/node.env.tmp"
+chmod 600 "${APP_DATA_DIR}/app/node.env.tmp"
+mv -f "${APP_DATA_DIR}/app/node.env.tmp" "${APP_DATA_DIR}/app/node.env"
+umask 022

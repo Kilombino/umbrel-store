@@ -34,14 +34,16 @@ fi
 export HOST_NAME="$onion" ONION_LOCATION="$onion" HOST_NAME2="localhost" LOCAL_ALIAS="localhost"
 export CSRF_TRUSTED_ORIGINS="http://$onion,http://localhost"
 
-# The Bitcoin node picked for the "bitcoin" dependency: the first set with an address and a port.
+# The Bitcoin node picked for the "bitcoin" dependency (any Bitcoin Knots 29.4.3 or later on the BLAKE2b
+# chain): app/node.env, written by hooks/pre-start, sets NODE_BITCOIN_*; the first set with an address
+# and a port.
 for p in KNOTS_BLAKE2B BITCOIN_KNOTS BITCOIN; do
   eval "ip=\${NODE_${p}_IP:-} port=\${NODE_${p}_PORT:-}"
   if [ -n "$ip" ] && [ -n "$port" ]; then
     eval "BITCOIND_RPCUSER=\${NODE_${p}_USER:-} BITCOIND_RPCPASSWORD=\${NODE_${p}_PASS:-}"
     BITCOIND_RPCURL="http://$ip:$port"
     export BITCOIND_RPCURL BITCOIND_RPCUSER BITCOIND_RPCPASSWORD
-    [ "${ROBLOSATS_ROLE:-}" = main ] && echo "Bitcoin node: $BITCOIND_RPCURL (APP_${p}_*)"
+    [ "${ROBLOSATS_ROLE:-}" = main ] && echo "Bitcoin node: $BITCOIND_RPCURL (${NODE_BITCOIN_APP:-APP_${p}_*})"
     break
   fi
 done

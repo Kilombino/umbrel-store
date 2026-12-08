@@ -2,7 +2,7 @@ manifestVersion: 1.3.0
 id: kilombino-roblosats-coordinator
 category: bitcoin
 name: Roblosats Coordinator
-version: "0.9.17.2"
+version: "0.9.17.3"
 tagline: Run your own Roblosats coordinator on Bitcoin (BLAKE2b)
 description: >-
   Run a coordinator of Roblosats, the P2P exchange of the Bitcoin BLAKE2b
@@ -29,9 +29,13 @@ description: >-
   liquidity to receive the bonds and escrows, outbound to pay buyers. Start
   with small orders and raise the limits as your channels grow.
 
-  - A Bitcoin node on the BLAKE2b chain, synced: Knots (BLAKE2b) Companion
-  (PaulsCode.Com store), or Bitcoin Knots 29.4.3 (Horizon BTC store). Pick
-  the same one Lightning Fork uses.
+  - A Bitcoin node on the BLAKE2b chain, synced: any Bitcoin Knots 29.4.3 or
+  later, which is the release that follows the BLAKE2b chain past block
+  979,919. Knots (BLAKE2b) Companion (PaulsCode.Com store), Bitcoin Knots
+  (this store or the Horizon BTC store) or Umbrel's Bitcoin Node when it
+  runs such a Knots: pick it for this app in Umbrel, it need not be the one
+  Lightning Fork uses. Bitcoin Core and nodes of the SHA-256 chain do not
+  work: the app's page checks the chain and says so.
 
 
   OPTIONAL: ON-CHAIN ESCROW
@@ -73,6 +77,19 @@ description: >-
   https://github.com/Kilombino/roblosats-deploy/blob/roblosats/COORDINATOR.md
   first.
 releaseNotes: >-
+  0.9.17.3: any Bitcoin Knots 29.4.3 or later on the BLAKE2b chain can be
+  this app's Bitcoin node, not only Knots (BLAKE2b) Companion: Bitcoin Knots
+  from this store or the Horizon BTC store, or Umbrel's Bitcoin Node running
+  such a Knots. The app now uses exactly the node picked for it, even when
+  Lightning Fork uses another one (before, Knots (BLAKE2b) Companion won
+  whenever it was installed). The app's page checks that the node is on the
+  BLAKE2b chain (its block 979,920), shows an error if it is not, and does
+  not let on-chain escrow be switched on then. Same Roblosats 0.9.17-1. If
+  on-chain escrow is on, switch nodes only with no on-chain order open: the
+  watch-only wallet is made again on the new node, without the old
+  addresses.
+
+
   0.9.17.2: Roblosats 0.9.17-1 (server only, no migrations). Signed messages
   are checked over UTF-8, as the apps sign them: before, a dispute statement
   with an accented letter (á, ñ, à, ç...) was refused with error 1048 although
@@ -394,9 +411,12 @@ developer: Kilombino
 website: https://roblosats.kilombino.com
 # Paul's Lightning Fork, or Lightning XBT from this store, which declares
 # `implements: [paulscode-lightning-fork]`: umbrelOS offers whichever is installed.
+# `bitcoin`: any app that implements it, Bitcoin Knots 29.4.3 or later on the BLAKE2b chain
+# (paulscode-knots-blake2b, kilombino-bitcoin-knots, btc-bitcoinknots, or the official bitcoin).
+# Listed first so that its exports are sourced before Lightning Fork's node's.
 dependencies:
-  - paulscode-lightning-fork
   - bitcoin
+  - paulscode-lightning-fork
 repo: https://github.com/Kilombino/roblosats
 support: https://t.me/roblosats
 # Clear of the PaulsCode.Com store's tiles (7150-7156) and the other apps of this store.

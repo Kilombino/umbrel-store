@@ -33,7 +33,7 @@ if PLATFORM == "startos":
         "restart_short": "StartOS → this service → Restart",
         "password": "the password of the <b>Admin credentials</b> action in StartOS",
         "lightning": "Install Lightning Fork (Paul's registry, start9.paulscode.com) and create its wallet; this service picks it up by itself.",
-        "no_node": "No Bitcoin node: install Knots (BLAKE2b) Companion.",
+        "no_node": "No Bitcoin node: install Knots (BLAKE2b) Companion or Bitcoin Knots 29.4.3 or later, and pick it in the Bitcoin Node action.",
         "own_backup": "StartOS's own backups (System → Backups) include this service: its identity, settings and database, copied while it is stopped. Restoring one brings the service back as it was, on this or another server.",
     }
 else:
@@ -45,7 +45,7 @@ else:
         "restart_short": "Umbrel → this app → Restart",
         "password": "the password Umbrel shows for this app",
         "lightning": "Install Lightning XBT (this store) or Lightning Fork (PaulsCode.Com store), pick it for this app and create its wallet; then restart this app.",
-        "no_node": "No Bitcoin node: pick one for this app in Umbrel.",
+        "no_node": "No Bitcoin node: pick one for this app in Umbrel (Bitcoin Knots 29.4.3 or later on the BLAKE2b chain).",
         "own_backup": "Umbrel's own backups, if you use them, copy this app's data folder too. Keep this file as well: its database copy is taken consistently by PostgreSQL itself, it holds only this coordinator, and it restores on a new Umbrel or on StartOS.",
     }
 DATA = P["data"]
@@ -252,18 +252,37 @@ def lnd_status():
         return {"error": "Lightning Fork does not answer: %s" % (getattr(e, "details", lambda: str(e))() or e)}
 
 
+# Any Bitcoin Knots 29.4.3 or later on the BLAKE2b chain will do (Knots (BLAKE2b) Companion, Bitcoin
+# Knots from Horizon, Kilombino or mempool.guide...). Its block 979,920 tells the chain apart: Bitcoin
+# Core and the SHA-256 chain have another one there, and Knots before 29.4.3 stops at 979,919.
+CHAIN_CHECK_HEIGHT = 979920
+CHAIN_CHECK_HASH = "00000000000000003ea104dfa5deaa1a44b641f2734ea60377663a37f36fae7e"
+WRONG_CHAIN = ("This node is not on the Bitcoin BLAKE2b chain (its block 979,920 is …%s). The coordinator needs "
+               "Bitcoin Knots 29.4.3 or later on the BLAKE2b chain; Bitcoin Core and SHA-256 nodes do not work.")
+
+
 def bitcoin_status():
     for p in ("KNOTS_BLAKE2B", "BITCOIN_KNOTS", "BITCOIN"):
         ip, port = os.environ.get("NODE_%s_IP" % p), os.environ.get("NODE_%s_PORT" % p)
         if ip and port:
             try:
                 import requests
-                r = requests.post("http://%s:%s" % (ip, port), timeout=5,
-                                  auth=(os.environ.get("NODE_%s_USER" % p, ""), os.environ.get("NODE_%s_PASS" % p, "")),
-                                  json={"jsonrpc": "1.0", "id": "panel", "method": "getblockchaininfo", "params": []})
-                b = r.json()["result"]
-                return {"blocks": b["blocks"], "ibd": b.get("initialblockdownload", False),
-                        "progress": b.get("verificationprogress", 0)}
+                auth = (os.environ.get("NODE_%s_USER" % p, ""), os.environ.get("NODE_%s_PASS" % p, ""))
+
+                def call(method, params=None):
+                    r = requests.post("http://%s:%s" % (ip, port), timeout=5, auth=auth,
+                                      json={"jsonrpc": "1.0", "id": "panel", "method": method, "params": params or []})
+                    return r.json()["result"]
+                b = call("getblockchaininfo")
+                out = {"blocks": b["blocks"], "ibd": b.get("initialblockdownload", False),
+                       "progress": b.get("verificationprogress", 0)}
+                if b.get("chain", "main") != "main":
+                    out.update(error="This node runs %s, not mainnet." % b.get("chain"), wrong_chain=True)
+                elif b["blocks"] >= CHAIN_CHECK_HEIGHT:
+                    h = call("getblockhash", [CHAIN_CHECK_HEIGHT])
+                    if h != CHAIN_CHECK_HASH:
+                        out.update(error=WRONG_CHAIN % str(h)[-12:], wrong_chain=True)
+                return out
             except Exception as e:
                 return {"error": "The Bitcoin node does not answer (%s:%s): %s" % (ip, port, e.__class__.__name__)}
     return {"error": P["no_node"]}
@@ -604,6 +623,8 @@ def check_escrow(new, old):
         return "On-chain orders: the smallest is at least 10,000 sats and not bigger than the largest."
     if on and not 144 <= csv <= 65535:
         return "Rescue timelock: between 144 and 65,535 blocks."
+    if on and bitcoin_status().get("wrong_chain"):
+        return "On-chain escrow needs a Bitcoin node on the BLAKE2b chain (Bitcoin Knots 29.4.3 or later): see Status."
     changed_alias = new.get("COORDINATOR_ALIAS", "").lower() != old.get("COORDINATOR_ALIAS", "").lower()
     switched_off = truthy(old.get("ONCHAIN_ESCROW")) and not on
     if (changed_alias and escrow_secret_set()) or switched_off or str(new.get("ESCROW_RESCUE_CSV")) != str(old.get("ESCROW_RESCUE_CSV")):
