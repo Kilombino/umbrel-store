@@ -1,0 +1,73 @@
+manifestVersion: 1.1
+id: kilombino-joinblaket-directory
+category: bitcoin
+name: JoinBlaket Directory
+version: "0.44.1-xbt7"
+tagline: Run a JoinBlaket directory server for Bitcoin (BLAKE2b) coinjoins, over Tor
+description: >-
+  JoinBlaket makers and takers find each other through directory servers: a
+  maker announces its offers there, takers read them and then talk to the
+  makers directly. A directory only passes messages along; it never holds
+  coins or keys. More directories, run by different people, keep JoinBlaket
+  working when one is down.
+
+
+  This app runs one on your node: the JoinBlaket directory server from
+  release v0.44.1-xbt7, with its own Tor and a permanent onion address on port
+  5222. Every peer must prove it owns its nick (nick authentication required).
+
+
+  WHAT IT DOES AND DOESN'T
+
+
+  - Reachable only through its own Tor onion. The onion key is kept in the
+  app's data, so the address stays the same across updates and is part of
+  Umbrel's backups. You can export the key, or import the key of an existing
+  directory to keep its address (the nick-authentication id follows it).
+
+  - The directory itself has no network at all (Tor reaches it through a local
+  socket) and does not need your Bitcoin node: no access to the node, wallets
+  or other apps. Every container runs unprivileged, read-only, with all Linux
+  capabilities dropped.
+
+  - Keeps no nicks, IP addresses or offers: only counts. The logs have no IP
+  addresses or nicks either.
+
+  - A page, behind your Umbrel login, with the address and copy-paste
+  instructions for makers and takers, makers, watchers, offers, connections,
+  rate-limit violations, uptime, the app's CPU, memory and disk, and 24-hour,
+  7-day and 30-day charts kept for 31 days.
+
+  - Limits you can change on its page: peers (2,000), connections at once
+  (2,200), messages per second per connection (500, burst 1,000), CPU (2
+  cores), memory (1 GB) and Tor bandwidth (2 MB/s).
+
+
+  Un servidor de directorio JoinBlaket para Bitcoin (BLAKE2b), solo por Tor:
+  sin nicks, IPs ni ofertas guardadas, sin acceso a tu nodo ni a otras apps.
+developer: Kilombino
+website: https://github.com/Kilombino/joinblaket-directory
+dependencies: []
+repo: https://github.com/Kilombino/joinblaket-directory
+support: https://github.com/Kilombino/joinblaket-directory/issues
+# Clear of every app in this store (7160-7177), the PaulsCode.Com store (7150-7158)
+# and Umbrel's own store.
+port: 7178
+# Community stores must supply full URLs for icon and gallery.
+icon: https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-joinblaket-directory/icon.png
+gallery:
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-joinblaket-directory/gallery/1.jpg
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+# The sockets are runtime only: the onion key (data/tor), the settings and the history of
+# counts go into Umbrel's backups.
+backupIgnore:
+  - data/run
+  - data/run/*
+releaseNotes: >-
+  First version: the JoinBlaket directory server from release v0.44.1-xbt7, with
+  nick authentication required, its own Tor onion, onion key export and import,
+  and a page with live counts and 24h/7d/30d history.
+submitter: Kilombino
+submission: https://github.com/Kilombino/umbrel-store

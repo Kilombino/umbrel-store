@@ -1,0 +1,189 @@
+version: "3.7"
+
+# JoinBlaket Directory: a JoinBlaket directory server, reached only over its own Tor onion.
+#
+#   directory  the JoinBlaket directory server from release v0.44.1-xbt7 under this app's
+#              supervisor (image ghcr.io/kilombino/joinblaket-directory). NO network at all
+#              (network_mode: none): Tor reaches it through a Unix socket in data/run. It does not
+#              need the Bitcoin node and has no access to it, to wallets or to any other app.
+#   tor        its own Tor (osminogin/tor-simple, Tor 0.4.9 with the PoW defense), only on this
+#              app's own network, which goes to the Internet and nowhere else. The onion key lives
+#              in data/tor: kept across updates and part of Umbrel's backups.
+#   web        the app's page, only on the app's internal "panel" network (Umbrel's app proxy
+#              only). It reads the onion key (read-only) to export it; an import is handed to the
+#              tor container.
+#
+# Every container: unprivileged user 1000, read-only root filesystem, all Linux capabilities
+# dropped, no-new-privileges. Logs: the directory's has no IP addresses, onion addresses or nicks
+# (the directory leaves them out and the supervisor scrubs what is left); Tor's has no client
+# addresses (SafeLogging, and every client arrives through Tor); the page logs nothing.
+# CPU, memory and Tor bandwidth come from data/settings/directory.env (the page's settings)
+# through exports.sh, which validates every value; they apply when the app starts.
+
+services:
+  # Umbrel's app proxy is the only way to the page. On umbrelOS with the proxy inside umbreld
+  # (2.x) it reaches web by its container address on the app's own "panel" network; on older
+  # umbrelOS the app_proxy container joins "panel" too. Nothing else is on "panel".
+  app_proxy:
+    environment:
+      APP_HOST: kilombino-joinblaket-directory_web_1
+      APP_PORT: 8080
+    networks:
+      - default
+      - panel
+
+  directory:
+    image: ghcr.io/kilombino/joinblaket-directory:0.44.1-xbt7@sha256:8d210623a01d383c790875395ccae8dad24c6837127d29ca5a6e8ee137e7f797
+    user: "1000:1000"
+    restart: on-failure
+    init: true
+    entrypoint: ["python3", "/opt/jbdir/supervisor.py"]
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    cpus: "${APP_JOINBLAKET_DIRECTORY_CPUS:-2}"
+    mem_limit: "${APP_JOINBLAKET_DIRECTORY_MEMORY:-1024m}"
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    volumes:
+      - ${APP_DATA_DIR}/data/run:/run/jbd
+      - ${APP_DATA_DIR}/data/history:/history
+      - ${APP_DATA_DIR}/data/settings:/settings:ro
+
+  tor:
+    image: osminogin/tor-simple:0.4.9.17@sha256:46111caf16b334e556d90d504352adecba78408b68c88c2a3045e475ce857b34
+    user: "1000:1000"
+    restart: on-failure
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    cpus: "1"
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "1"
+    networks:
+      - egress
+    environment:
+      HOME: /tmp
+      BANDWIDTH_KBPS: "${APP_JOINBLAKET_DIRECTORY_BANDWIDTH_KBPS:-2048}"
+    volumes:
+      - ${APP_DATA_DIR}/data/tor:/var/lib/tor
+      - ${APP_DATA_DIR}/data/run:/run/jbd
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -eu
+        umask 077
+        burst=$$(( BANDWIDTH_KBPS * 2 ))
+        cat > /tmp/torrc <<EOF
+        DataDirectory /var/lib/tor
+        SocksPort unix:/run/jbd/socks.sock
+        LearnCircuitBuildTimeout 0
+        CircuitBuildTimeout 60
+        BandwidthRate $${BANDWIDTH_KBPS} KBytes
+        BandwidthBurst $${burst} KBytes
+        SafeLogging 1
+        Log notice stdout
+        AvoidDiskWrites 1
+        HiddenServiceDir /var/lib/tor/directory
+        HiddenServiceVersion 3
+        HiddenServicePort 5222 unix:/run/jbd/directory.sock
+        HiddenServiceEnableIntroDoSDefense 1
+        HiddenServiceEnableIntroDoSRatePerSec 25
+        HiddenServiceEnableIntroDoSBurstPerSec 200
+        HiddenServiceMaxStreams 10
+        HiddenServiceMaxStreamsCloseCircuit 1
+        HiddenServicePoWDefensesEnabled 1
+        HiddenServicePoWQueueRate 25
+        HiddenServicePoWQueueBurst 250
+        EOF
+        rm -f /run/jbd/socks.sock /run/jbd/onion
+        HS=/var/lib/tor/directory
+        pid=
+        trap 'kill -TERM $$pid 2>/dev/null; wait $$pid; exit 0' TERM INT
+        tor -f /tmp/torrc & pid=$$!
+        n=0
+        while kill -0 $$pid 2>/dev/null; do
+          # An onion key imported from the app's page (checked there): stop Tor, keep the
+          # previous key as hs_ed25519_secret_key.previous, put the new one, start Tor again.
+          # The directory follows the new address (and its nick-auth id) by itself.
+          if [ -s /run/jbd/import.key ]; then
+            kill -TERM $$pid; wait $$pid || true
+            [ -f $$HS/hs_ed25519_secret_key ] && cp -p $$HS/hs_ed25519_secret_key $$HS/hs_ed25519_secret_key.previous
+            cat /run/jbd/import.key > $$HS/hs_ed25519_secret_key
+            rm -f /run/jbd/import.key $$HS/hs_ed25519_public_key $$HS/hostname /run/jbd/onion /run/jbd/socks.sock
+            echo "JoinBlaket Directory: onion key imported, restarting Tor"
+            tor -f /tmp/torrc & pid=$$!
+          fi
+          if [ -s $$HS/hostname ] && [ "$$(cat $$HS/hostname)" != "$$(cat /run/jbd/onion 2>/dev/null)" ]; then
+            cat $$HS/hostname > /run/jbd/onion.tmp && mv /run/jbd/onion.tmp /run/jbd/onion
+          fi
+          # Tor's own CPU, memory and data size, for the app's page (every ~10 s).
+          if [ $$(( n % 5 )) = 0 ]; then
+            u=$$(sed -n 's/^usage_usec //p' /sys/fs/cgroup/cpu.stat 2>/dev/null || echo 0)
+            m=$$(cat /sys/fs/cgroup/memory.current 2>/dev/null || echo 0)
+            x=$$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max)
+            k=$$(du -sk /var/lib/tor 2>/dev/null | cut -f1)
+            echo "$$(date +%s) $${u:-0} $${m:-0} $${x:-max} $${k:-0}" > /run/jbd/tor.res.tmp && mv /run/jbd/tor.res.tmp /run/jbd/tor.res
+          fi
+          n=$$(( n + 1 ))
+          sleep 2
+        done
+        wait $$pid
+
+  web:
+    image: ghcr.io/kilombino/joinblaket-directory:0.44.1-xbt7@sha256:8d210623a01d383c790875395ccae8dad24c6837127d29ca5a6e8ee137e7f797
+    user: "1000:1000"
+    restart: on-failure
+    init: true
+    entrypoint: ["python3", "/opt/jbdir/panel.py"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    cpus: "0.25"
+    mem_limit: 96m
+    healthcheck:
+      disable: true
+    logging:
+      driver: none
+    # Only on the app's private, internal "panel" network: not on Umbrel's network, so no
+    # other app's container can reach the page or its API (onion key export/import).
+    networks:
+      - panel
+    volumes:
+      - ${APP_DATA_DIR}/data/run:/run/jbd
+      - ${APP_DATA_DIR}/data/settings:/settings
+      # Read-only, for "Export the onion key" on the page. An import goes through Tor's
+      # container (data/run/import.key), which swaps the key and restarts Tor.
+      - ${APP_DATA_DIR}/data/tor/directory:/hs:ro
+
+networks:
+  # The page's network: internal (no way out), shared only with Umbrel's app proxy.
+  panel:
+    internal: true
+  # Tor's own network: to the Internet only, not Umbrel's network with the other apps.
+  egress:
+    driver: bridge
