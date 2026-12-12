@@ -8,7 +8,7 @@ version: "3.7"
 #   tor    its own Tor (Umbrel's own Tor image), only on this app's own network, which goes to
 #          the Internet and nowhere else. The onion key lives in data/tor: kept across updates
 #          and part of Umbrel's backups.
-#   web    the app's page, the only container on Umbrel's network (for Umbrel's app proxy). It
+#   web    the app's page, only on the app's internal "panel" network (Umbrel's app proxy only). It
 #          reads the onion key (read-only) to export it; an import is handed to the tor container.
 #
 # Every container: unprivileged user 1000, read-only root filesystem, all Linux capabilities
@@ -18,13 +18,19 @@ version: "3.7"
 # exports.sh, which validates every value; they apply when the app starts.
 
 services:
+  # Umbrel's app proxy is the only way to the page. On umbrelOS with the proxy inside umbreld
+  # (2.x) it reaches web by its container address on the app's own "panel" network; on older
+  # umbrelOS the app_proxy container joins "panel" too. Nothing else is on "panel".
   app_proxy:
     environment:
       APP_HOST: kilombino-kilojoin-relay_web_1
       APP_PORT: 8080
+    networks:
+      - default
+      - panel
 
   relay:
-    image: ghcr.io/kilombino/kilojoin-relay:0.1.0@sha256:dc4ab6982d4c935a1114fbf2e13a02432cfb071b9b04b4bcb034e388d26d52d7
+    image: ghcr.io/kilombino/kilojoin-relay:0.1.1@sha256:6678a7626631814cc8dd63358b1d9bd50eba5a5c6fd27b0fd5716145e6cddadc
     user: "1000:1000"
     restart: on-failure
     init: true
@@ -115,7 +121,7 @@ services:
         wait $$pid
 
   web:
-    image: ghcr.io/kilombino/kilojoin-relay:0.1.0@sha256:dc4ab6982d4c935a1114fbf2e13a02432cfb071b9b04b4bcb034e388d26d52d7
+    image: ghcr.io/kilombino/kilojoin-relay:0.1.1@sha256:6678a7626631814cc8dd63358b1d9bd50eba5a5c6fd27b0fd5716145e6cddadc
     user: "1000:1000"
     restart: on-failure
     init: true
@@ -130,6 +136,10 @@ services:
     mem_limit: 96m
     logging:
       driver: none
+    # Only on the app's private, internal "panel" network: not on Umbrel's network, so no
+    # other app's container can reach the page or its API (onion key export/import).
+    networks:
+      - panel
     volumes:
       - ${APP_DATA_DIR}/data/run:/run/kj
       - ${APP_DATA_DIR}/data/settings:/settings
@@ -138,6 +148,9 @@ services:
       - ${APP_DATA_DIR}/data/tor/relay:/hs:ro
 
 networks:
+  # The page's network: internal (no way out), shared only with Umbrel's app proxy.
+  panel:
+    internal: true
   # Tor's own network: to the Internet only, not Umbrel's network with the other apps.
   egress:
     driver: bridge

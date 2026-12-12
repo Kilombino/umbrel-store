@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-kilojoin-relay
 category: bitcoin
 name: Kilojoin Relay
-version: "0.1.0"
+version: "0.1.1"
 tagline: A Nostr relay only for Kilojoin coinjoins, over Tor
 description: >-
   Kilojoin lets several people make one coinjoin together without a
@@ -29,7 +29,8 @@ description: >-
   address.
 
   - The relay itself has no network at all (Tor reaches it through a local
-  socket). No access to your Bitcoin node, wallets or other apps. Every
+  socket), and its page is reachable only through Umbrel's login. No access
+  to your Bitcoin node, wallets or other apps. Every
   container runs unprivileged, read-only, with all Linux capabilities dropped.
 
   - No IP logs, no accounts, no payments, no telemetry.
@@ -74,8 +75,9 @@ backupIgnore:
   - data/run
   - data/run/*
 releaseNotes: >-
-  First version: strfry 1.1.2-150 for Kilojoin only (kinds 2023 and 32022),
-  over its own Tor onion, with retention, storage, connection and resource
-  limits on its page, and export/import of the onion key.
+  The app's page now sits on a private network that only Umbrel's app proxy
+  reaches (after your Umbrel login): other apps on your Umbrel can no longer
+  reach it or its onion key. Exporting or importing the onion key now asks you
+  to tick a box and confirm first.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
