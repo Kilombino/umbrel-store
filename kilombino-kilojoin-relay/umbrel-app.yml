@@ -1,0 +1,81 @@
+manifestVersion: 1.1
+id: kilombino-kilojoin-relay
+category: bitcoin
+name: Kilojoin Relay
+version: "0.1.0"
+tagline: A Nostr relay only for Kilojoin coinjoins, over Tor
+description: >-
+  Kilojoin lets several people make one coinjoin together without a
+  coordinator. Their wallets find each other and talk through a Nostr relay:
+  the relay keeps the pool announcements and the pool's messages, which are
+  encrypted, so it never sees amounts, addresses or who is who.
+
+
+  This app runs such a relay on your node, only for Kilojoin and only over
+  Tor, at its own onion address. Running one helps Kilojoin not depend on a
+  single relay.
+
+
+  WHAT IT DOES AND DOESN'T
+
+
+  - Keeps only Kilojoin's events (kinds 2023 and 32022) and refuses the rest,
+  for writing and for reading.
+
+  - Reachable only through its own Tor onion. Its own Tor runs inside the app,
+  and the onion key is kept in the app's data, so the address stays the same
+  across updates and is part of Umbrel's backups. You can also export the key
+  and import it on another node to move the relay without changing its
+  address.
+
+  - The relay itself has no network at all (Tor reaches it through a local
+  socket). No access to your Bitcoin node, wallets or other apps. Every
+  container runs unprivileged, read-only, with all Linux capabilities dropped.
+
+  - No IP logs, no accounts, no payments, no telemetry.
+
+  - Keeps events 14 days by default (at least 7), then purges them every hour.
+
+  - Limits you can change on its page: events per key per day (20,000),
+  connections at once (300), storage cap (2 GB; when full, new events are
+  refused until old ones are purged; nothing younger than the retention is
+  deleted to make room), CPU (1 core), memory (512 MB) and Tor bandwidth
+  (1 MB/s).
+
+
+  Today Kilojoin uses wss://relay.kilombino.com only. This relay becomes useful
+  once Kilojoin supports several relays: until then it waits, ready and tested.
+  To offer yours, send its onion address (shown on the app's page) to the
+  Kilojoin maintainers.
+
+
+  Un relay Nostr solo para Kilojoin (coinjoin sin coordinador), solo por Tor:
+  sin registros de IP, sin acceso a tu nodo ni a otras apps.
+developer: Kilombino
+website: https://github.com/Kilombino/kilojoin-relay
+dependencies: []
+repo: https://github.com/Kilombino/kilojoin-relay
+support: https://github.com/Kilombino/kilojoin-relay/issues
+# Clear of every app in this store (7160-7176), the PaulsCode.Com store (7150-7158)
+# and Umbrel's own store.
+port: 7177
+# Community stores must supply full URLs for icon and gallery.
+icon: https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-kilojoin-relay/icon.png
+gallery:
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-kilojoin-relay/gallery/1.jpg
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+# The events are short-lived and the sockets are runtime only: only the onion key (data/tor)
+# and the settings go into Umbrel's backups.
+backupIgnore:
+  - data/strfry-db
+  - data/strfry-db/*
+  - data/run
+  - data/run/*
+releaseNotes: >-
+  First version: strfry 1.1.2-150 for Kilojoin only (kinds 2023 and 32022),
+  over its own Tor onion, with retention, storage, connection and resource
+  limits on its page, and export/import of the onion key.
+submitter: Kilombino
+submission: https://github.com/Kilombino/umbrel-store

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Kilojoin Relay runs as 1000:1000 in every container. Its data:
+#   data/tor         Tor's state and the onion key (data/tor/relay): the relay's identity, kept
+#                    across updates and in Umbrel's backups. Tor wants it private (700).
+#   data/strfry-db   the events (purged after the retention period; not in backups)
+#   data/run         the Unix sockets between Tor, the relay and the page (not in backups)
+#   data/settings    relay.env, the page's settings
+D="${APP_DATA_DIR}/data"
+mkdir -p "${D}/tor/relay" "${D}/strfry-db" "${D}/run" "${D}/settings"
+chown -R 1000:1000 "${D}"
+chmod 700 "${D}/tor" "${D}/tor/relay" "${D}/run"
+# Sockets and the onion copy of a previous run.
+rm -f "${D}/run/relay.sock" "${D}/run/stats.sock" "${D}/run/socks.sock" "${D}/run/onion"
+# A key import left half done (the Tor container takes it on its next start otherwise).
+[ -f "${D}/run/import.key" ] && chmod 600 "${D}/run/import.key"
+exit 0
