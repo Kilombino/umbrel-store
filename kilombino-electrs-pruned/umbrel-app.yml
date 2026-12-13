@@ -8,7 +8,7 @@ implements:
   - paulscode-electrs-pruned
 category: bitcoin
 name: Electrs Pruned (Kilombino)
-version: "0.11.1.21"
+version: "0.11.1.22"
 tagline: A second Electrum server, for your pruned node
 description: >-
   Paul Lamb's Electrs Pruned (github.com/paulscode/umbrel-store), copied for
@@ -114,8 +114,16 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Paul Lamb's Electrs Pruned 0.11.1.21: reachable over Tor and over SSL. Paul's
-  notes follow.
+  Paul Lamb's Electrs Pruned 0.11.1.22: the proxy inside this app is now
+  v0.8.5-blake2b.1, built on btc-rpc-proxy 0.8.5. It checks the size and
+  checksum of every message a peer sends before reading it, checks a block
+  fetched from a peer without holding up other requests, and passes along every
+  header field the node reports for a pruned block. Routine peer messages no
+  longer show up as warnings in its log. Nothing you have set changes, and no
+  reindex is needed.
+
+
+  FROM 0.11.1.21:
 
 
   Reachable over Tor and over SSL. The app's page now shows an onion address for
