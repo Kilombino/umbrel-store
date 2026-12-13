@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.19"
+version: "0.1.22"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-laguz/icon.svg
 description: >-
@@ -41,10 +41,13 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  LND lightning-fork 0.21.8-beta-blake2b.24.5: after a channel is resized with a splice, the amount it can carry
-  in flight at once now grows to match the new size (before, a channel opened at 1M and grown to 2M stayed limited
-  to 990k). The higher limit applies once the node at the other end of the channel runs this version too.
-  Same hub (0.1.14), same channels, same data, same 24-word recovery phrase: nothing to do.
+  LND moves to lightning-fork .24.9. BOLT 12 offers can now leave out the node id, so holding an offer no longer
+  tells anyone which node issued it, and invoices with blinded paths are paid only over those paths. After a
+  splice-in, a channel's largest forwardable payment grows with its new capacity, and a splice no longer leaves
+  gossip for the channel's old id behind (Core Lightning peers dropped the connection over it). Mined coins paid
+  straight to the wallet now show when each can be spent, and the wallet follows the end of the long coinbase
+  maturity after the RDTS expiry. Hub 0.1.21 (unchanged), LND .24.9-laguz1, same channels, same data, same 24-word
+  recovery phrase: nothing to do.
 widgets:
   - id: "stats"
     type: "four-stats"
