@@ -53,11 +53,11 @@ repo: https://github.com/AwokenLazarus/Lightning-Stream
 support: https://github.com/AwokenLazarus/Lightning-Stream/issues
 port: 8482
 gallery:
-  - https://raw.githubusercontent.com/AwokenLazarus/Lightning-Stream/main/packaging/umbrel/lazarus-lightning-stream/1.png
-  - https://raw.githubusercontent.com/AwokenLazarus/Lightning-Stream/main/packaging/umbrel/lazarus-lightning-stream/2.png
-  - https://raw.githubusercontent.com/AwokenLazarus/Lightning-Stream/main/packaging/umbrel/lazarus-lightning-stream/3.png
-  - https://raw.githubusercontent.com/AwokenLazarus/Lightning-Stream/main/packaging/umbrel/lazarus-lightning-stream/4.png
-  - https://raw.githubusercontent.com/AwokenLazarus/Lightning-Stream/main/packaging/umbrel/lazarus-lightning-stream/5.png
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-lightning-stream/gallery/1.png
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-lightning-stream/gallery/2.png
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-lightning-stream/gallery/3.png
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-lightning-stream/gallery/4.png
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-lightning-stream/gallery/5.png
 releaseNotes: >-
   0.2.19: a win whose invoice ran out while it waited behind another payment is now paid on the
   seller's next invoice in the same call, not left owed.
@@ -208,4 +208,4 @@ defaultUsername: ""
 deterministicPassword: true
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
-icon: https://raw.githubusercontent.com/AwokenLazarus/Lightning-Stream/main/packaging/umbrel/lazarus-lightning-stream/icon.svg
+icon: https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-lightning-stream/icon.svg
