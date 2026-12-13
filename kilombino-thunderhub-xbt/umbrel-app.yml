@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.0-xbt.5"
+version: "0.19.1-xbt.1"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -50,6 +50,11 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.1-xbt.1: ThunderHub 0.19.1 underneath: Node 24.22.1 (October 2026 security
+  releases) and a fix for litd credentials given in hex or base64. Everything of
+  ThunderHub XBT is as in 0.19.0-xbt.5.
+
+
   0.19.0-xbt.5: NonKYC renamed the market. On 1 Dec 2026 BTCB2/USDT became
   XBT/USDT and the old name stopped answering, so the USD price went blank.
   The price is read from XBT_USDT again, with BTCB2_USDT only as a last resort
