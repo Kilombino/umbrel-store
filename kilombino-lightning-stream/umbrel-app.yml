@@ -2,11 +2,14 @@ manifestVersion: 1.1
 id: kilombino-lightning-stream
 category: lightning
 name: Lightning Stream
-version: "0.2.19"
+version: "0.2.19.1"
 tagline: Buy and sell any service over Lightning from this box, paid as you use it
 description: >-
-  Lightning Stream by Lazarus (github.com/AwokenLazarus/Lightning-Stream), offered unchanged in
-  Kilombino's store: the same images, pinned by the same digests, with only the app id changed.
+  Lightning Stream by Lazarus (git.lazarus-xbt.xyz/AwokenLazarus/Lightning-Stream), offered in
+  Kilombino's store with all the credit to Lazarus. Its original images are no longer published, so
+  this store serves the same 0.2.19 files from its own registry (ghcr.io/kilombino/lightning-stream-*):
+  each image holds exactly the files of Lazarus's image as packed in Lazarus's signed StartOS package
+  0.2.19, with the same users, entrypoints and settings. Nothing else changes but the app id.
   Install it from one store only: this copy and the one in the Lazarus store use the same ports.
   Problems with the app itself go to its project's issues.
 
@@ -48,9 +51,9 @@ description: >-
 
   Needs Lightning Fork and an XBT (BLAKE2b) node.
 developer: Lazarus
-website: https://github.com/AwokenLazarus/Lightning-Stream
-repo: https://github.com/AwokenLazarus/Lightning-Stream
-support: https://github.com/AwokenLazarus/Lightning-Stream/issues
+website: https://git.lazarus-xbt.xyz/AwokenLazarus/Lightning-Stream
+repo: https://git.lazarus-xbt.xyz/AwokenLazarus/Lightning-Stream
+support: https://git.lazarus-xbt.xyz/AwokenLazarus/Lightning-Stream/issues
 port: 8482
 gallery:
   - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-lightning-stream/gallery/1.png
@@ -59,6 +62,9 @@ gallery:
   - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-lightning-stream/gallery/4.png
   - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-lightning-stream/gallery/5.png
 releaseNotes: >-
+  0.2.19.1 (Kilombino's store): the same Lightning Stream 0.2.19, now from this store's own image
+  registry, as Lazarus's images are no longer published; the links go to Lazarus's new home,
+  git.lazarus-xbt.xyz. Nothing to do.
   0.2.19: a win whose invoice ran out while it waited behind another payment is now paid on the
   seller's next invoice in the same call, not left owed.
   0.2.18: an ended rental keeps its delivered figure and drops "on 0 machines"; the Rent estimate counts

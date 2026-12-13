@@ -90,7 +90,7 @@ services:
       APP_PORT: 8482
 
   init:
-    image: ghcr.io/awokenlazarus/xbt-init:0.1.0-580735448807@sha256:39fcee915347ed888ed5d48b9a00ca52ad9f0f7f26311dde31c9737bd34cbfa3
+    image: ghcr.io/kilombino/lightning-stream-init:0.2.19@sha256:a6d6bd8160e261a9d9fc50a56c242db3be76f137d39529448fe6ff6a66950a29
     user: "0:0"
     restart: "no"
     network_mode: none
@@ -115,7 +115,7 @@ services:
 
   witness:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-anchor-witness:0.1.0-580735448807@sha256:293c3a72ed84b2644e3ee3bf3142c7338bf3a5b250684031d6529a8817ea5ad1
+    image: ghcr.io/kilombino/lightning-stream-witness:0.2.19@sha256:ba6984aa7167dff2fc763091b9a49f05c983649e7c90fa928f4fd90cd2a52967
     network_mode: none
     stop_grace_period: 30s
     volumes:
@@ -124,7 +124,7 @@ services:
 
   signer:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-signer:0.1.0-580735448807@sha256:a8e75c83c0d87567e84844a9362a41236b18697fae52a0b7b6896d4f020c8519
+    image: ghcr.io/kilombino/lightning-stream-signer:0.2.19@sha256:ffd775910f0da2e215bb082a6f979d8f3f67cafe191b1f9de38ed50c78770ca0
     entrypoint: ["/usr/bin/xbt-supervise", "--watch", "/data/run/ln/rail.macaroon", "--watch", "/data/lightning/tls.cert", "--", "/usr/bin/xbt-signer"]
     stop_grace_period: 1m
     environment:
@@ -155,7 +155,7 @@ services:
 
   mcp:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-wallet-mcp:0.1.0-580735448807@sha256:4fd1d9cc529b657b72cfcc71e31148ba78cfe3f9411185782ed5319cd30bd5a1
+    image: ghcr.io/kilombino/lightning-stream-mcp:0.2.19@sha256:3418fa5b00f007e2a36154bc93a55c56b5fc335d44cd0aa65f5bd9425eb02a58
     stop_grace_period: 30s
     environment:
       # an over-threshold payment waits this long for the owner's approval in the UI
@@ -176,7 +176,7 @@ services:
 
   ui:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-wallet-ui:0.1.0-580735448807@sha256:148ab3745626c21e651f52b47a6cb91318247b7483b452db600f7b4cc73a2f56
+    image: ghcr.io/kilombino/lightning-stream-ui:0.2.19@sha256:496716abb8aebc6592223ff1c23ae5ec25fa29869635b0cbea8ad6d24295ebc6
     stop_grace_period: 15s
     ports:
       # sellers' own web pages, framed by the app's page on the same host (umbreld proxies the page itself)
@@ -300,7 +300,7 @@ services:
   # network of this app's own could not hold another app's container (no narrower network to give it).
   node-keys-bake:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-wallet-ui:0.1.0-580735448807@sha256:148ab3745626c21e651f52b47a6cb91318247b7483b452db600f7b4cc73a2f56
+    image: ghcr.io/kilombino/lightning-stream-ui:0.2.19@sha256:496716abb8aebc6592223ff1c23ae5ec25fa29869635b0cbea8ad6d24295ebc6
     command: ["node-keys"]
     user: "1000:1000"
     restart: "no"
@@ -331,7 +331,7 @@ services:
   # key id, removes it from the hand-over, and exits once every key is in place.
   node-keys:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-wallet-ui:0.1.0-580735448807@sha256:148ab3745626c21e651f52b47a6cb91318247b7483b452db600f7b4cc73a2f56
+    image: ghcr.io/kilombino/lightning-stream-ui:0.2.19@sha256:496716abb8aebc6592223ff1c23ae5ec25fa29869635b0cbea8ad6d24295ebc6
     command: ["node-keys"]
     restart: "no"
     # it only moves files: no network at all (the node's address below is only what the tool asks for)
@@ -351,7 +351,7 @@ services:
 
   connector:
     <<: *service
-    image: ghcr.io/awokenlazarus/lightning-stream:0.1.0-580735448807@sha256:b5676ac66a7bb0335aa3777d1a650a2988ea1ae4f5dc5c96bfbc81bc0c293d26
+    image: ghcr.io/kilombino/lightning-stream-connector:0.2.19@sha256:e8bad8d51bd4a595f5fcb2f1a3c3e66a5d98fb5e55ae84d457d020417167a0f3
     network_mode: "service:ui"
     stop_grace_period: 15s
     depends_on:
@@ -386,7 +386,7 @@ services:
 
   gateway:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-gateway:0.1.0-580735448807@sha256:b9b4606dc86db37013b03932a64eb4ec825474d4af9ef470e130bfabea7a2293
+    image: ghcr.io/kilombino/lightning-stream-gateway:0.2.19@sha256:60efa85c024a24e92e1e56ff401c3b3500748660e50bf44efe3fab7b59c3c403
     # each held ticket is followed on its own connection to the node; a stop cancels nothing.
     # the image starts the gateway only once run/gateway/config.json exists, and publishes no host port
     stop_grace_period: 30s
@@ -397,7 +397,7 @@ services:
 
   hasher:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-hashlink:0.1.0-580735448807@sha256:0317801dae49a4402003360fc792d8230a2d88cd4dff2c62173786aa70234c36
+    image: ghcr.io/kilombino/lightning-stream-hashlink:0.2.19@sha256:6e7ff05fca06227a98b0e8dad544029dd62f4d52e0e5aee9994f34d4229fa30d
     stop_grace_period: 15s
     command: ["hasher", "--key", "/data/hashrate/link.key", "--nostr-key", "/data/hashrate/nostr.key",
               "--miners", "0.0.0.0:23340", "--link", "0.0.0.0:23341", "--slices", "0.0.0.0:23344",
@@ -417,7 +417,7 @@ services:
 
   renter:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-hashlink:0.1.0-580735448807@sha256:0317801dae49a4402003360fc792d8230a2d88cd4dff2c62173786aa70234c36
+    image: ghcr.io/kilombino/lightning-stream-hashlink:0.2.19@sha256:6e7ff05fca06227a98b0e8dad544029dd62f4d52e0e5aee9994f34d4229fa30d
     stop_grace_period: 15s
     depends_on:
       init:
@@ -448,7 +448,7 @@ services:
   # on loopback and exits when it stops answering; restart: on-failure then starts it in the renter's new one.
   datum:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-datum-gateway:0.1.0-580735448807@sha256:8cd4d88f2165388651e6305f1d0471c7ceb1636f33b4caaa033300b69553667e
+    image: ghcr.io/kilombino/lightning-stream-datum:0.2.19@sha256:76eb4a064c0c4df3cadc0ff8475f521aa1508f6eb48ceef784c202f68f1c9fc5
     network_mode: "service:renter"
     stop_grace_period: 20s
     depends_on:
@@ -476,7 +476,7 @@ services:
   # offered; it restarts itself when they change.
   vpn:
     <<: *service
-    image: ghcr.io/awokenlazarus/xbt-vpn:0.1.0-580735448807@sha256:02c3d7d67008f46250a61d4ef6f76899d5d3ece6a22f5d6e2d5c88b5fd1ac749
+    image: ghcr.io/kilombino/lightning-stream-vpn:0.2.19@sha256:2b935e3e62c0241ebd7da5171bbd25162bbf039fe739a8cd2245ac3aa5c998a9
     stop_grace_period: 10s
     environment:
       XBT_VPN_NOSTR_RELAYS: wss://relay.lazarus-xbt.xyz,wss://relay.kilombino.com,wss://relay.damus.io,wss://nos.lol
