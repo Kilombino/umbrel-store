@@ -7,19 +7,19 @@ services:
       APP_PORT: 7160
 
   web:
-    image: ghcr.io/kilombino/mrr-command-center:1.6.9@sha256:5567247634e4f1b8e7e1ad624fc077ad3975b7508af040655de2251f18372db1
+    image: ghcr.io/kilombino/mrr-command-center:1.7.0@sha256:9dcb0bca4bd399e1d1f421831988318c59df5cc9d44c987ad1d312420f093226
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 20s
     volumes:
       # config.json (with the MRR API key once linked), state, the audit database and
       # pyblock.json (PyBLØCK orders; their ids are secrets, mode 600)
+      # and datum-detected.json, the DATUM apps on this Umbrel (written by hooks/pre-start)
       - ${APP_DATA_DIR}/data:/data
-      # DATUM CONVOY's settings, read only: the gateway's API port and admin password
-      - ${APP_DATUM_CONVOY_SETTINGS_DIR}:/datum:ro
     environment:
       MRR_PORT: "7160"
       MRR_DASHBOARD_PASSWORD: "$APP_PASSWORD"
-      MRR_PASSWORD_HINT: "La contraseña está en umbrelOS: clic derecho en el icono de la app, Mostrar credenciales."
-      MRR_DATUM_CONFIG: "/datum/datum_gateway_config.json"
-      MRR_GATEWAY_HOST: "$APP_DATUM_CONVOY_GATEWAY_IP"
+      # shown on the sign-in page in the browser's language
+      MRR_PASSWORD_HINT: "umbrel"
+      # 1.7.0: any DATUM app, found by hooks/pre-start; none of them is a dependency
+      MRR_DATUM_HINTS: "/data/datum-detected.json"

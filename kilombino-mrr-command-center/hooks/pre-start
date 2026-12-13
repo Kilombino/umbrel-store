@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+
+# MRR Command Center 1.7.0: tell the dashboard which DATUM gateways are installed on this
+# Umbrel, so it can offer them and use the only one without asking.
+#
+# DATUM CONVOY used to be a hard dependency whose settings were mounted read-only. Any
+# DATUM app works now (ours, Horizon's DATUM (blake2b), Paul's Datum (BLAKE2b), PyBLOCK's
+# CAROUSEL/CHIRP/WAVICLES, ...): every one of them keeps a datum_gateway_config.json in its
+# app-data folder. For each one found, this writes to data/datum-detected.json (mode 600,
+# read only by the dashboard):
+#   the app id, name and version (its umbrel-app.yml),
+#   stratum.listen_port, api.listen_port and api.admin_password (its config file),
+#   the host its app proxy points at (APP_HOST in its docker-compose.yml, or the fixed IP
+#   that its exports.sh gives it), which this app reaches over umbrel_main_network.
+# The stratum port is only known this way: DATUM's own pages do not show it.
+#
+# It never stops the app from starting: anything that fails just leaves the list shorter,
+# and the dashboard can still be set up by hand.
+
+set -u
+
+APP_DATA_DIR="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")"
+APPS_ROOT="$(dirname "${APP_DATA_DIR}")"
+SELF="$(basename "${APP_DATA_DIR}")"
+OUT="${APP_DATA_DIR}/data/datum-detected.json"
+TMP="${OUT}.tmp"
+
+command -v jq >/dev/null 2>&1 || { echo "jq not found: DATUM detection skipped"; exit 0; }
+mkdir -p "${APP_DATA_DIR}/data"
+
+yaml_value() {   # first "key: value" of a top-level key in an umbrel-app.yml, unquoted
+  grep -m1 -E "^$2:" "$1" 2>/dev/null | sed -E "s/^$2:[[:space:]]*//; s/^\"(.*)\"$/\1/; s/^'(.*)'$/\1/"
+}
+
+proxy_host() {   # what the app's proxy points at: a container name or an IP from exports.sh
+  local dir="$1" v var
+  v="$(grep -m1 -E '^[[:space:]]*APP_HOST:' "${dir}/docker-compose.yml" 2>/dev/null | sed -E 's/^[[:space:]]*APP_HOST:[[:space:]]*//; s/[[:space:]]*$//; s/^"(.*)"$/\1/')"
+  if [[ "${v}" == \$* ]]; then
+    var="$(echo "${v}" | sed -E 's/^\$\{?([A-Za-z0-9_]+)\}?$/\1/')"
+    v="$(grep -m1 -E "^export ${var}=" "${dir}/exports.sh" 2>/dev/null | sed -E "s/^export ${var}=//; s/^\"(.*)\"$/\1/")"
+  fi
+  [[ "${v}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] && echo "${v}"
+}
+
+entries="[]"
+while IFS= read -r conf; do
+  dir="${conf#"${APPS_ROOT}/"}"; id="${dir%%/*}"; dir="${APPS_ROOT}/${id}"
+  [ "${id}" = "${SELF}" ] && continue
+  entry="$(jq -c --arg id "${id}" \
+      --arg name "$(yaml_value "${dir}/umbrel-app.yml" name)" \
+      --arg version "$(yaml_value "${dir}/umbrel-app.yml" version)" \
+      --arg host "$(proxy_host "${dir}")" \
+      '{id: $id, name: $name, version: $version, host: $host,
+        stratum_port: (.stratum.listen_port // 0), api_port: (.api.listen_port // 0),
+        password: (.api.admin_password // "")}' "${conf}" 2>/dev/null)" || continue
+  [ -n "${entry}" ] && entries="$(jq -c --argjson e "${entry}" '. + [$e]' <<<"${entries}")"
+done < <(find "${APPS_ROOT}" -mindepth 3 -maxdepth 5 -name datum_gateway_config.json -path '*/data/*' 2>/dev/null | sort)
+
+umask 077
+if jq -n --argjson g "${entries}" '{written_by: "kilombino-mrr-command-center pre-start", gateways: $g}' > "${TMP}"; then
+  chown 1000:1000 "${TMP}" 2>/dev/null
+  chmod 600 "${TMP}"
+  mv -f "${TMP}" "${OUT}"
+  echo "DATUM gateways found: $(jq -r '[.gateways[].id] | join(", ")' "${OUT}")"
+fi
+exit 0

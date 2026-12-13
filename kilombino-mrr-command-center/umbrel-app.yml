@@ -2,12 +2,12 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.6.9"
+version: "1.7.0"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
-  your own DATUM CONVOY gateway, and for checking that what you pay for is what
-  arrives.
+  your own DATUM gateway, and for checking that what you pay for is what
+  arrives. In English, Spanish, Portuguese, French, German and Italian.
 
 
   WHAT IT SHOWS
@@ -16,7 +16,8 @@ description: >-
   Your MRR balance and rentals, the Blake2B market with the price per TH and
   day, each rig's last 24 hours and its performance index, and, from your DATUM
   gateway, the hashrate each rental actually delivers, measured from the shares
-  it sends. Each rental gets a worker of its own, so the dashboard can tell
+  it sends, and what that hashrate is expected to earn (from the BTC chain's
+  difficulty and block rewards). Each rental gets a worker of its own, so the dashboard can tell
   them apart and give a verdict per rental: paid, what MRR says, and what
   reached the gateway. Finished rentals are kept for 7 days, and a rig that
   delivered becomes a favourite.
@@ -59,9 +60,14 @@ description: >-
   how to create one: Withdraw No or Read (a key that can withdraw is refused),
   Rent Yes to rent from here or Read to only look, Rigs No. The key is checked
   with MRR before it is kept, and stays on this Umbrel only. You can unlink it,
-  or link another, at any time. Then choose the MRR pool profile your rentals
-  start on: it must point at your DATUM CONVOY's stratum as the internet sees
-  it (your public IP or domain, with port 23338 forwarded on your router).
+  or link another, at any time. The dashboard finds the DATUM apps installed
+  on this Umbrel (DATUM CONVOY, DATUM (blake2b), Datum (BLAKE2b), CAROUSEL,
+  CHIRP, WAVICLES, ...) with their stratum port and status page, and uses the
+  only one there is; with several, you pick one in "Tus gateways". None of
+  them is required: a DATUM elsewhere can be set by hand. Then choose the MRR
+  pool profile your rentals start on: it must point at your DATUM's stratum
+  as the internet sees it (your public IP or domain, with that stratum port
+  forwarded on your router).
   For PyBLØCK, enter that same host:port (and, if you like, a payout address)
   in the PyBLØCK row of the same card.
 
@@ -73,8 +79,7 @@ description: >-
   and this packaging by Kilombino (github.com/Kilombino/mrr-command-center).
 developer: Kilombino (from MarcanoFilms' mrr-blake2b-bot)
 website: https://github.com/Kilombino/mrr-command-center
-dependencies:
-  - kilombino-datum-convoy
+dependencies: []
 repo: https://github.com/Kilombino/mrr-command-center
 support: https://t.me/Kilombino
 # Tile port, clear of this store's other tiles.
@@ -85,6 +90,16 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.7.0: DATUM CONVOY is no longer required. The dashboard finds every DATUM
+  app installed on this Umbrel (ours, Horizon's DATUM (blake2b), Paul's
+  Datum (BLAKE2b), PyBLOCK's CAROUSEL/CHIRP/WAVICLES and others) with its
+  stratum port and status page, uses the only one (or the only one with
+  miners) and lists the rest in "Tus gateways" to use or save. New card with
+  the expected earnings of the hashrate reaching your gateway, and per
+  rental against what it cost, from mempool.kilombino.com (configurable).
+  The interface speaks English, Spanish, Portuguese, French, German and
+  Italian (from your browser, or chosen at the top).
+
   1.6.9: new page order (comparison, market, finished rentals, active rentals,
   gateways, ASICs, alerts, automatic rentals, logs); every section folds and
   all start closed except the market. The cheap-hashrate alerts take the
