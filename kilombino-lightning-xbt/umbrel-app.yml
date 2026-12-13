@@ -10,7 +10,7 @@ name: Lightning XBT
 # Lightning Fork reads this one the same way.
 implements:
   - paulscode-lightning-fork
-version: "0.21.8-beta-blake2b.24.5"
+version: "0.21.8-beta-blake2b.24.9"
 tagline: A Lightning Network node for the Bitcoin BLAKE2b chain
 description: >-
   Lightning XBT is Paul Lamb's Lightning Fork (github.com/paulscode/lightning-fork),
@@ -99,6 +99,103 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
+  Lightning XBT 0.21.8-beta-blake2b.24.9: Lightning Fork 0.21.8-beta-blake2b.24.9
+  by Paul Lamb, with dashboard 1.3.2-blake2b.24.9-xbt1 (Paul's 1.3.2-blake2b.24.9,
+  plus the Lightning XBT name and this app's ports).
+
+
+  Lightning Fork's own notes follow.
+
+
+  - Coins mined to this wallet: a block's reward paid straight to the node's
+  wallet can't be spent until the network would relay a spend of it, which
+  on this chain can take months, and until then it isn't in your balance.
+  The dashboard now says so: a note above the transaction list gives how
+  much is maturing and when it can be spent, each reward reads Mining reward
+  with its wait, and a send or a channel open that it can't cover says the
+  money is there but still maturing. Max already left these coins out.
+  lncli listchaintxns shows from which block a reward can be spent
+  (spendable_height), and lncli listunspent --include_immature lists the
+  rewards still maturing.
+
+  - After RDTS expires on 2027-09-01, Bitcoin Knots needs only 100 blocks
+  again for coins mined from then on. The wallet now follows that too,
+  finding where the change falls on the chain itself, rather than holding
+  such coins for 180 days. Until then nothing changes.
+
+  - Dashboard 1.3.2-blake2b.24.9: the maturing coins (see above), and the
+  same figures in the phone app's API for the next app release.
+
+
+  From 0.21.8-beta-blake2b.24.8, if you are updating from an earlier
+  version:
+
+  - Offers that don't name your node: in the dashboard, tick Keep my node
+  private when you make an offer (or lncli offer create --no_issuer_id). The
+  offer leaves out your node's id, and payers reach your node only through
+  one of your channel peers, so all they can tell is that your node is one of
+  that peer's neighbours. The offer then depends on that peer: if the channel
+  closes, or the peer goes offline or stops relaying, it can't be paid until
+  you make a new one, and the dashboard warns you when that happens. Payers
+  pay slightly more in routing fees, as the fees shown to them are rounded
+  up. It needs a channel with a peer that is online and relays onion
+  messages. The node can still be found by someone who controls that peer or
+  puts real effort in; the Lightning Fork documentation on offers lists what
+  is and isn't hidden (asked for by a user).
+
+  - An invoice with blinded paths, such as an offer's invoice, is now paid
+  only through its paths. A payment sent straight to this node with the
+  invoice's payment hash fails as an unknown payment. Before, it could settle
+  the invoice, which also showed which node had issued it. Wallets pay these
+  invoices through their paths, so payments that work today keep working.
+
+  - Dashboard 1.3.2-blake2b.24.8: the Keep my node private choice, a Private
+  badge on those offers, and a warning naming the peer when one can't be
+  paid.
+
+
+  From 0.21.8-beta-blake2b.24.7, if you are updating from an earlier
+  version:
+
+  - Resize Channels: after a resize that adds funds, the largest single
+  payment the channel carries (its max HTLC, as shown to the network) now
+  grows with the channel when the old size was what limited it, as with a
+  Core Lightning peer. It stayed at the old size, so this node's own payments
+  above it in one part found no route (reported by Kilombino). Channels
+  resized before this release catch up at their next reconnection. A max HTLC
+  you set yourself stays as you set it.
+
+  - Resize Channels: on the reconnection where a resize's higher in-flight
+  limit takes effect, a channel policy change (lncli updatechanpolicy, or an
+  app that sets fees and limits) no longer accepts a max HTLC above what this
+  node's own payments keep to on that connection.
+
+  - Resize Channels: the first reconnection after a resize no longer sends the
+  peer the channel's old announcement messages, which the Core Lightning port
+  could refuse and drop the connection once over (from Kilombino).
+
+
+  From 0.21.8-beta-blake2b.24.6, if you are updating from an earlier
+  version:
+
+  - Offers: paying an offer from a private node whose only channel is with
+  this node now works. The private node made the invoice but could never
+  send it back, because this node told it to reply through one of its other
+  peers, which the private node can't reach, and the payment timed out. It
+  now asks for the reply over the channel the two nodes share. Only the
+  paying node needs this release (reported by GaltRanch).
+
+  - Resize Channels: the channel list (lncli listchannels, and apps that
+  read it) now shows the reserves and the in-flight limit in force on the
+  current connection. It showed the stored values, which can be higher than
+  what this node's own payments keep to on the reconnection where a limit
+  rises, or after the peer goes back to an earlier release (from
+  Kilombino).
+
+
+  From 0.21.8-beta-blake2b.24.5, if you are updating from an earlier
+  version:
+
   Lightning XBT 0.21.8-beta-blake2b.24.5: Lightning Fork 0.21.8-beta-blake2b.24.5
   by Paul Lamb, with dashboard 1.3.2-blake2b.24.4-xbt1 (unchanged from
   0.21.8-beta-blake2b.24.4).
