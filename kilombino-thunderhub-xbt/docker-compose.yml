@@ -7,7 +7,7 @@ services:
       APP_PORT: 3000
 
   web:
-    image: ghcr.io/kilombino/thunderhub-xbt:0.19.1-xbt.3@sha256:e64f33063acc3673cafca46b9f1ece77f342548243fb9b358104ff38116bd31f
+    image: ghcr.io/kilombino/thunderhub-xbt:0.19.1-xbt.4@sha256:da4d79852ae760ed001d53df5431b2c44dc54aa58c3a3ec041c28bdf874fc2c1
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 1m

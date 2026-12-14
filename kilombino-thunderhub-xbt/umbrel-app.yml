@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.1-xbt.3"
+version: "0.19.1-xbt.4"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -50,6 +50,18 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.1-xbt.4: Automatic closes in Automation, opt-in per channel: only the
+  channels you tick can ever be closed, and none is ticked by default.
+  Criteria, each optional and combinable: no forwards in N days, local
+  balance one-sided for N days, peer offline for N days, low earnings.
+  Cooperative closes only, at a maximum fee; an offline peer is never
+  force-closed and the last channel to a rebalance target is never closed,
+  both only get an alert. Never closes channels that are too new, have
+  payments in flight or a splice in progress, nor beyond a weekly limit.
+  Off by default, follows simulation mode, real closes need their own
+  confirmation switch; Telegram alerts before and after.
+
+
   0.19.1-xbt.3: Automation. A new Automation page, in the spirit of CLBOSS,
   charge-lnd and LNDg; everything is off by default and starts in simulation
   mode, which only logs what it would do. Automatic fees proportional to the
