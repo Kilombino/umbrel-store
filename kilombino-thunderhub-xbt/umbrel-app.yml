@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.1-xbt.2"
+version: "0.19.1-xbt.3"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -50,6 +50,20 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.1-xbt.3: Automation. A new Automation page, in the spirit of CLBOSS,
+  charge-lnd and LNDg; everything is off by default and starts in simulation
+  mode, which only logs what it would do. Automatic fees proportional to the
+  local balance (charge-lnd's formula, 1-500 ppm by default, only when it
+  moved at least 50 ppm) or by bands. Automatic rebalancing of chosen target
+  channels as LNDg's auto-rebalancer (sources above 75 % outbound, 3 % of
+  capacity per attempt, at most 200 ppm, a wait after a failure) or of any
+  channel outside a band, within a daily budget. Channel suggestions from
+  your graph, idle channels, on-chain reserve, income vs rebalancing spend
+  and a log of every action; import from charge-lnd and LNDg; Telegram
+  alerts gain an Automation event. Splice-in can spend exactly the coins
+  you mark, and a channel with a splice in progress can't start another.
+
+
   0.19.1-xbt.2: on-chain, splices, BOLT 12 offers and alerts. Chain shows
   every pending wallet transaction with its fee and sat/vB, and speeds it up
   at any rate with decimals: replace it (RBF) when it is a plain send, or
