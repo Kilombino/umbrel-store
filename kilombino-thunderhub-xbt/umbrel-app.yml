@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.1-xbt.1"
+version: "0.19.1-xbt.2"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -50,6 +50,21 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.1-xbt.2: on-chain, splices, BOLT 12 offers and alerts. Chain shows
+  every pending wallet transaction with its fee and sat/vB, and speeds it up
+  at any rate with decimals: replace it (RBF) when it is a plain send, or
+  child pays for parent (CPFP) otherwise; channel opens, closes and splices
+  are never replaced. Pending transactions and the coins they create share a
+  number. Splice transactions show their real confirmations, the peer, who
+  started them and what each side added or took out. New Splicings page with
+  every splice of every channel, and new BOLT12 offers page (with or without
+  amount, with or without expiry, optionally hiding the node behind blinded
+  paths). Settings adds Telegram alerts through your own bot. Live updates no
+  longer stop after LND restarts. Closed channels can put what came back into
+  another channel (splice-in); closing is cooperative by default. The resize
+  icon is crossed out when the peer does not support splicing.
+
+
   0.19.1-xbt.1: ThunderHub 0.19.1 underneath: Node 24.22.1 (October 2026 security
   releases) and a fix for litd credentials given in hex or base64. Everything of
   ThunderHub XBT is as in 0.19.0-xbt.5.
