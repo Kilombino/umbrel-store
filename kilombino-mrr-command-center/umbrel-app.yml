@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.7.0"
+version: "1.7.1"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -90,6 +90,15 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.7.1: far fewer calls to the MRR API, so the dashboard no longer runs into
+  MRR's 100 calls a minute ("API Limit Reached"): your rentals are read in one
+  call, the balance every 5 minutes (at once after renting), pools every 15
+  minutes, and every call goes through one budget with priorities.
+  "Actualizar mercado" really reads MRR again and replaces the table; if MRR
+  fails, the card says how old the listing is. New read-only TideHash box in
+  the market card: minimum bid, free capacity, top bids, and how it compares
+  with the cheapest MRR rig plus its fee.
+
   1.7.0: DATUM CONVOY is no longer required. The dashboard finds every DATUM
   app installed on this Umbrel (ours, Horizon's DATUM (blake2b), Paul's
   Datum (BLAKE2b), PyBLOCK's CAROUSEL/CHIRP/WAVICLES and others) with its
