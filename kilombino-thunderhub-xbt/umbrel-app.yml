@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.1-xbt.4"
+version: "0.19.1-xbt.5"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -50,6 +50,15 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.1-xbt.5: Automatic rebalancing waits longer after each failed round in
+  a row for the same target (the usual wait, then 1 h, 2, 4, 8, up to 12 h);
+  one success resets it. Before, a target with no route was retried every few
+  minutes all day. Coin control channel opens and CPFP now count the sighash
+  byte of taproot signatures (65 bytes on BLAKE2b Bitcoin): a 1 sat/vB open
+  funded by many taproot coins could end just below 1 sat/vB, and nodes
+  relaying from 1 sat/vB dropped it.
+
+
   0.19.1-xbt.4: Automatic closes in Automation, opt-in per channel: only the
   channels you tick can ever be closed, and none is ticked by default.
   Criteria, each optional and combinable: no forwards in N days, local
