@@ -4,7 +4,7 @@ manifestVersion: 1.3.0
 id: kilombino-jam-xbt
 category: bitcoin
 name: JoinBlaket
-version: "0.44.1-xbt7"
+version: "0.45.0-xbt1"
 tagline: CoinJoin on Bitcoin (BLAKE2b) with the Jam wallet
 description: >-
   JoinBlaket is JoinMarket-NG built for the Bitcoin (BLAKE2b) chain, with the
@@ -57,9 +57,14 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  JoinBlaket 0.44.1-xbt7. Jam now uses a fourth BLAKE2b directory, run by a
-  community member, next to the other three: if one is down, the market keeps
-  going on the others. If you run a maker, it now announces on all four. Your
-  wallets are kept. JoinMarket-NG 0.44.1, Jam v2.0.0-beta.4-xbt14.
+  JoinBlaket 0.45.0-xbt1, on JoinMarket-NG 0.45.0. Sturdier directories and
+  makers (memory limits; a few busy peers can no longer crowd out other
+  offers), fewer failed CoinJoins (the taker broadcasts itself if the makers do
+  not, a directory dropping mid-round no longer ends it, a restarted taker can
+  retry at once), a destination address of another network is refused before
+  any maker is contacted, and no more addresses, descriptors or seed words in
+  the logs. Everything JoinBlaket adds stays as it was, and it works with
+  makers, takers and directories still on 0.44.1-xbt7. Your wallets are kept.
+  Jam v2.0.0-beta.4-xbt14.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
