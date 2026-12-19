@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.7.1"
+version: "1.7.2"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -90,6 +90,16 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.7.2: the dashboard now sees all your running rentals (MRR hands them out
+  25 at a time and only the first 25 were read, so the count, the hashrate
+  paid for, the audit and the automatic rentals missed the rest). Renting
+  several rigs in a row no longer fails with the dashboard's own API budget
+  message. Automatic rentals react as soon as a fresh MRR listing comes in,
+  and can re-rent on the fly (off by default) the rigs whose last finished
+  rental delivered at least a set % of what was paid, as soon as they are back
+  on the market. Continent regions show their name instead of a globe.
+
+
   1.7.1: far fewer calls to the MRR API, so the dashboard no longer runs into
   MRR's 100 calls a minute ("API Limit Reached"): your rentals are read in one
   call, the balance every 5 minutes (at once after renting), pools every 15
