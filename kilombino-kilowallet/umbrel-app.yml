@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.13.4"
+version: "0.14.0"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -108,9 +108,13 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  COINS groups the coins of one address again, as in Kilowallet 1.7.6: one row
-  with the address, how many coins, their total and their confirmations; tap it
-  to open the coins one by one. In ADDRESSES an address with several coins opens
-  to them the same way. Kilowallet 1.7.6 inside (server 0.13.4).
+  A new look, as in Kilowallet 1.7.7: navy cards, pill buttons, section titles
+  with a coloured bar, and each movement and coin as its own small card (↙ in,
+  ↗ out). A bar at the bottom: HOT (or WATCH) · Pools · Ark · Settings. Every
+  dialog in the same card style. A celebration with a chime when a payment of
+  yours goes out (on-chain, signed elsewhere, JoinBlaket, Ark), and payment
+  sounds you can turn off in Settings. PAY THROUGH JOINBLAKET with MAX now sends
+  everything, with no change: the exact amount is set from the makers' real
+  fees. Kilowallet 1.7.7 inside (server 0.14.0).
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
