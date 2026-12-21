@@ -30,7 +30,7 @@ services:
       - panel
 
   relay:
-    image: ghcr.io/kilombino/kilojoin-relay:0.1.1@sha256:6678a7626631814cc8dd63358b1d9bd50eba5a5c6fd27b0fd5716145e6cddadc
+    image: ghcr.io/kilombino/kilojoin-relay:0.2.0@sha256:65cd2cd62df487ec5ba494f679c74904010a457e9e675f520a3c8a08c4420fbd
     user: "1000:1000"
     restart: on-failure
     init: true
@@ -121,7 +121,7 @@ services:
         wait $$pid
 
   web:
-    image: ghcr.io/kilombino/kilojoin-relay:0.1.1@sha256:6678a7626631814cc8dd63358b1d9bd50eba5a5c6fd27b0fd5716145e6cddadc
+    image: ghcr.io/kilombino/kilojoin-relay:0.2.0@sha256:65cd2cd62df487ec5ba494f679c74904010a457e9e675f520a3c8a08c4420fbd
     user: "1000:1000"
     restart: on-failure
     init: true
