@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.7.2"
+version: "1.7.3"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -90,6 +90,15 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.7.3: price alerts can be turned on with only Telegram (with the bot set up
+  and no npub it was refused, because the check did not see the bot's
+  settings). The mid-rental warning to the owner now waits for half the rental
+  by default (it was a quarter); when it goes out and what counts as short are
+  set next to its switch, and each running rental can have it switched off or
+  its own point. The MRR API key card folds like the other cards, folded once a
+  key is linked.
+
+
   1.7.2: the dashboard now sees all your running rentals (MRR hands them out
   25 at a time and only the first 25 were read, so the count, the hashrate
   paid for, the audit and the automatic rentals missed the rest). Renting
