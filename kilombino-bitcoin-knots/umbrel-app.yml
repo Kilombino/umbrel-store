@@ -4,7 +4,7 @@ category: bitcoin
 name: Bitcoin Knots
 implements:
   - bitcoin
-version: "1.2.23"
+version: "1.6.1"
 tagline: Run your personal node powered by Bitcoin Knots
 icon: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/refs/heads/master/bitcoin-knots/icon.svg
 description: >-
@@ -49,18 +49,15 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Bitcoin Knots v29.5.1.knots20260508 (Horizon's 1.2.23 in Kilombino's store).
-  Consensus: the BIP110 rule that bans the Taproot annex (BAN_ANNEX) now also
-  applies when spending outputs created before block 961640. A scan of the
-  whole chain found no annex used since 961640, so no block already in the
-  chain becomes invalid (no reorg), but update so your node follows the same
-  rules as the rest. Security: CVE-2026-117348 fixed (a peer could stall the
-  node by announcing an orphan transaction with many missing parents), and
-  wallet names are taken literally in -walletnotify. Spam filters: a key only
-  counts as used when a signature is checked against it, so decoy keys can no
-  longer carry data past the datacarrier limit; script reuse is rejected inside
-  packages; out-of-range values of bytespersigop, maxscriptsize and the
-  ancestor/descendant size limits now stop the node at startup.
+  Horizon's 1.6.1 in Kilombino's store: the app catches up with Umbrel's
+  Bitcoin Node 1.6.1, keeping everything Knots-specific. Settings: your own
+  bitcoin.conf lines can override the app's, applied with "Save changes".
+  Block explorer: infinite scrolling and new grids. The app recovers on its own
+  when the connection to the node drops, with several hardening fixes and
+  reproducible image builds. Memory: once the node is fully synced it runs with
+  a single malloc arena (MALLOC_ARENA_MAX=1), which keeps memory use down over
+  long uptimes; a reindex goes back to the default until synced again.
+  Bitcoin Knots v29.5.1.knots20260508 is unchanged.
 widgets:
   - id: "stats"
     type: "four-stats"
