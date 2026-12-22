@@ -50,8 +50,10 @@ description: >-
   COINJOIN AND ARK (BETA, OFF UNTIL YOU TURN THEM ON)
 
 
-  Coinjoin mixes your coins in the same pools as the Kilowallet app and
-  Kilojoin (relay.kilombino.com), with blind outputs (Kilojoin v3): nobody, not
+  Coinjoin is Kilojoin, built in: there is no separate Kilojoin app to install.
+  It mixes your coins in the same pools as the Kilowallet app, over several
+  relays at once (relay.kilombino.com, the community's Kilojoin Relays and any
+  you add, such as your own Kilojoin Relay app), with blind outputs (Kilojoin v3): nobody, not
   even a pool's creator, can tell whose mixed output is whose, and asynchronous
   rounds (Kilojoin v6) for people who answer hours apart, with alerts in the browser and through your
   own Telegram bot. Ark gives you payments to Ark addresses and Lightning
