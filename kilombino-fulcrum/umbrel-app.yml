@@ -1,0 +1,52 @@
+manifestVersion: 1.1
+id: kilombino-fulcrum
+implements:
+  - electrs
+category: bitcoin
+name: Fulcrum
+version: "2.1.4-patch.1"
+tagline: Your own Electrum server for the Bitcoin BLAKE2b chain
+icon: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/refs/heads/master/fulcrum/icon.svg
+description: >-
+  Run your personal Electrum server for the Bitcoin BLAKE2b chain and connect
+  your Electrum-compatible wallets (Kilowallet, Sparrow, Electrum and others)
+  to it instead of using a third-party server.
+
+
+  This is privkeyio's Fulcrum build for the BLAKE2b chain (Fulcrum by Calin
+  Culianu, with the BLAKE2b proof of work and the longer block headers) in
+  the Fulcrum app that Horizon BTC publishes in their store
+  (github.com/Horizon-btc/Bitcoin-store), with the same images and digests,
+  offered here so everything for the BLAKE2b chain is in one store. The only
+  changes are the app id, its addresses on the app network and its Electrum
+  port (50701), so it installs beside the official Fulcrum and Electrs apps
+  and Horizon's own. All credit to Calin Culianu, privkeyio and Horizon BTC.
+
+
+  It needs a full node that is not pruned: the Bitcoin Knots app in this
+  store is fine with its default settings. The first index takes a day or
+  more and about 190 GB of disk. For a pruned node, use Electrs Pruned
+  instead.
+
+
+  Other apps that need an Electrum server (Electrs) can use this one.
+developer: Calin Culianu
+website: https://fulcrumserver.org/
+submitter: Kilombino (app by Horizon BTC, Fulcrum build by privkeyio)
+submission: https://github.com/Kilombino/umbrel-store
+dependencies:
+  - bitcoin
+repo: https://github.com/privkeyio/Fulcrum
+support: https://github.com/privkeyio/Fulcrum/issues
+port: 7179
+gallery:
+  - https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/refs/heads/master/fulcrum/1.webp
+  - https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/refs/heads/master/fulcrum/2.webp
+  - https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/refs/heads/master/fulcrum/3.webp
+path: ""
+defaultPassword: ""
+releaseNotes: >-
+  First release in Kilombino's store: Horizon's Fulcrum 2.1.4-patch.1 with
+  privkeyio's Fulcrum 2.1.4 for the Bitcoin BLAKE2b chain.
+backupIgnore:
+  - data/fulcrum/fulc2_db
