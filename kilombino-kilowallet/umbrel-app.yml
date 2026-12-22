@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.15.0"
+version: "0.15.1"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -108,13 +108,15 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Kilojoin over several relays, as in Kilowallet 1.7.8: in Settings, add your
-  own relays (wss://, or a .onion reached through Tor), put them in order (the
-  first is the preferred one), check each one, remove them, or go back to the
-  two defaults (relay.kilombino.com and the community .onion relay). Every pool
-  and round message goes to all of them, and new pools are always announced on
-  relay.kilombino.com as well, so older wallets still see them. On a wide
-  screen the page now uses the whole width, with open pools and rounds side by
-  side. Kilowallet 1.7.8 inside (server 0.15.0).
+  The ADDRESSES tab now shows an address as used only when a transaction that
+  still stands paid it, as an Electrum wallet (and Kilowallet on Android) sees
+  it. Change addresses set aside for Kilojoin pools, JoinBlaket payments or
+  sends that never went out no longer show as "used · empty now", and payments
+  that never happened (a failed Kilojoin round, a send replaced by RBF, a
+  transaction dropped or abandoned) no longer count. A spent Kilojoin output to
+  your own address now shows as used, and after a restore the next receive
+  address is always past every address one of your transactions paid. Balances,
+  coins and the addresses being watched were never affected. Kilowallet 1.7.8
+  inside (server 0.15.1).
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
