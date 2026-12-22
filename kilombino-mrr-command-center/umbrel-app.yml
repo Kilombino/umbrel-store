@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.7.3"
+version: "1.7.4"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -90,6 +90,16 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.7.4: the blacklist can be exported and imported by rig ID. Export shows
+  it as rig IDs, one per line with the rig's name and why it is there after a
+  #, to copy or download; import takes pasted or uploaded rig IDs or MRR rig
+  links, shows how many are new, already there or not valid before saving, and
+  adds them without taking anything off (replacing the whole list asks for a
+  confirmation first). Automatic rentals at once: up to 1000 (it was 50); the
+  daily budget, the maximum per rental and the price ceiling still limit the
+  spending.
+
+
   1.7.3: price alerts can be turned on with only Telegram (with the bot set up
   and no npub it was refused, because the check did not see the bot's
   settings). The mid-rental warning to the owner now waits for half the rental
