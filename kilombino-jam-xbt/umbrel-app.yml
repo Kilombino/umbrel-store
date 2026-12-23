@@ -4,7 +4,7 @@ manifestVersion: 1.3.0
 id: kilombino-jam-xbt
 category: bitcoin
 name: JoinBlaket
-version: "0.45.0-xbt3"
+version: "0.45.0-xbt4"
 tagline: CoinJoin on Bitcoin (BLAKE2b) with the Jam wallet
 description: >-
   JoinBlaket is JoinMarket-NG built for the Bitcoin (BLAKE2b) chain, with the
@@ -57,13 +57,14 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  JoinBlaket 0.45.0-xbt3. On the Send page, an address of the jar you are
-  sending from no longer blocks the send: you get a warning that explains the
-  privacy cost instead (the coins stay in the same jar and can be linked
-  later), and the confirmation says so too. Handy to consolidate coins inside
-  one jar, with or without CoinJoin. The amount field now shows thousands
-  separators while you type (1,000,000), and the Community Discord link is
-  updated. Only Jam changes; the engine is the same as 0.45.0-xbt2. Your
-  wallets are kept. Jam v2.0.0-beta.4-xbt16.
+  JoinBlaket 0.45.0-xbt4. Sweep on the Send page now always matches the coins
+  you can spend: freezing or unfreezing coins updates the amount and the coins,
+  and the confirmation lists exactly the coins spent (before, a sweep could
+  show an old total and fail with "Input UTXO is frozen"). The Send page
+  explains frozen coins, and the message after "Select UTXOs" is fixed. New: a
+  direct send can combine coins from several jars on purpose (off by default,
+  with a privacy warning; fidelity bonds never included). Earn has a short "How
+  does Earn use my jars?" section. Your wallets are kept. Jam
+  v2.0.0-beta.4-xbt17.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store

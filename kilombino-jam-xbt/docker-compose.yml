@@ -11,8 +11,8 @@ services:
   # (rpc_filter.py in the image); Jam and everything that talks to the network
   # (web, below) get the filter's own random credentials instead.
   rpcfilter:
-    # Reproducible build of joinblaket v0.45.0-xbt3 + jam v2.0.0-beta.4-xbt16 (amd64 + arm64).
-    image: ghcr.io/kilombino/jam-xbt:0.45.0-xbt3@sha256:39b79021c8f48f78cd5c620807799a13768300782f2204ef7b3aa5e408729f24
+    # Reproducible build of joinblaket v0.45.0-xbt4 + jam v2.0.0-beta.4-xbt17 (amd64 + arm64).
+    image: ghcr.io/kilombino/jam-xbt:0.45.0-xbt4@sha256:ceaf42bad9ad571fd3f7080e2183e0ad1e7c165ee7c597d5370d9ac84d29d164
     user: "1000:1000"
     restart: on-failure
     volumes:
@@ -69,7 +69,7 @@ services:
       NODE_BITCOIN_PASS: "${APP_BITCOIN_RPC_PASS:-}"
 
   web:
-    image: ghcr.io/kilombino/jam-xbt:0.45.0-xbt3@sha256:39b79021c8f48f78cd5c620807799a13768300782f2204ef7b3aa5e408729f24
+    image: ghcr.io/kilombino/jam-xbt:0.45.0-xbt4@sha256:ceaf42bad9ad571fd3f7080e2183e0ad1e7c165ee7c597d5370d9ac84d29d164
     user: "1000:1000"
     restart: on-failure
     # A CoinJoin in progress may be signing when stopped.
