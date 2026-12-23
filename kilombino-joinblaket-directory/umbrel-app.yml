@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-joinblaket-directory
 category: bitcoin
 name: JoinBlaket Directory
-version: "0.44.1-xbt7"
+version: "0.45.0-xbt1"
 tagline: Run a JoinBlaket directory server for Bitcoin (BLAKE2b) coinjoins, over Tor
 description: >-
   JoinBlaket makers and takers find each other through directory servers: a
@@ -13,7 +13,7 @@ description: >-
 
 
   This app runs one on your node: the JoinBlaket directory server from
-  release v0.44.1-xbt7, with its own Tor and a permanent onion address on port
+  release v0.45.0-xbt1, with its own Tor and a permanent onion address on port
   5222. Every peer must prove it owns its nick (nick authentication required).
 
 
@@ -66,8 +66,8 @@ backupIgnore:
   - data/run
   - data/run/*
 releaseNotes: >-
-  First version: the JoinBlaket directory server from release v0.44.1-xbt7, with
-  nick authentication required, its own Tor onion, onion key export and import,
-  and a page with live counts and 24h/7d/30d history.
+  The JoinBlaket directory server from release v0.45.0-xbt1 (JoinMarket-NG 0.45.0
+  for the BTC BLAKE2b chain). Nick authentication stays required; makers and takers
+  on 0.44.1-xbt7 and 0.45.0-xbt1 keep working together. Same onion, same data.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store

@@ -2,7 +2,7 @@ version: "3.7"
 
 # JoinBlaket Directory: a JoinBlaket directory server, reached only over its own Tor onion.
 #
-#   directory  the JoinBlaket directory server from release v0.44.1-xbt7 under this app's
+#   directory  the JoinBlaket directory server from release v0.45.0-xbt1 under this app's
 #              supervisor (image ghcr.io/kilombino/joinblaket-directory). NO network at all
 #              (network_mode: none): Tor reaches it through a Unix socket in data/run. It does not
 #              need the Bitcoin node and has no access to it, to wallets or to any other app.
@@ -33,7 +33,7 @@ services:
       - panel
 
   directory:
-    image: ghcr.io/kilombino/joinblaket-directory:0.44.1-xbt7@sha256:8d210623a01d383c790875395ccae8dad24c6837127d29ca5a6e8ee137e7f797
+    image: ghcr.io/kilombino/joinblaket-directory:0.45.0-xbt1@sha256:89dcdf540c9c63cd02d9d3d94a934c8549056aff74e038e55cfb4d33de5e8ccb
     user: "1000:1000"
     restart: on-failure
     init: true
@@ -152,7 +152,7 @@ services:
         wait $$pid
 
   web:
-    image: ghcr.io/kilombino/joinblaket-directory:0.44.1-xbt7@sha256:8d210623a01d383c790875395ccae8dad24c6837127d29ca5a6e8ee137e7f797
+    image: ghcr.io/kilombino/joinblaket-directory:0.45.0-xbt1@sha256:89dcdf540c9c63cd02d9d3d94a934c8549056aff74e038e55cfb4d33de5e8ccb
     user: "1000:1000"
     restart: on-failure
     init: true

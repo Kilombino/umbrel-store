@@ -157,7 +157,7 @@ services:
   # exports.sh), the dashboard refuses one that follows the other chain, and
   # links otherwise fall back to mempool.guide.
   app:
-    image: ghcr.io/kilombino/umbrel-lightning-xbt:1.3.2-blake2b.24.9-xbt1@sha256:6ed9ed115444dd99a23be355674f22922451a43fa4b8a430e1ee6131f942c4fc
+    image: ghcr.io/kilombino/umbrel-lightning-xbt:1.3.2-blake2b.24.9.1-xbt1@sha256:4d1797a416f2d2dc343fd0ec9d8accf38ab202f1a4c0b69283fe59e71f7b788c
     restart: on-failure
     volumes:
       - "${APP_LIGHTNING_XBT_NODE_DATA_DIR}:/data/.lnd"
@@ -385,7 +385,7 @@ services:
   # here. Mempool reads the files when it starts: restart it once after its
   # first Lightning Node files appear.
   mempool-compat:
-    image: ghcr.io/kilombino/umbrel-lightning-xbt:1.3.2-blake2b.24.9-xbt1@sha256:6ed9ed115444dd99a23be355674f22922451a43fa4b8a430e1ee6131f942c4fc
+    image: ghcr.io/kilombino/umbrel-lightning-xbt:1.3.2-blake2b.24.9.1-xbt1@sha256:4d1797a416f2d2dc343fd0ec9d8accf38ab202f1a4c0b69283fe59e71f7b788c
     restart: on-failure
     deploy:
       replicas: ${APP_LIGHTNING_XBT_MEMPOOL_COMPAT:-0}
