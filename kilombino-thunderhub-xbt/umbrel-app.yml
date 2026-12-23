@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.1-xbt.5"
+version: "0.19.1-xbt.6"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -50,6 +50,15 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.1-xbt.6: New "In-flight cap" column group in Channels, hidden by
+  default (turn it on in Columns): "Ours" is the most we can have in payments
+  in flight on the channel at once, "Peer's" the most the peer can send to
+  us. After a splice the cap can stay at the old opening value until a
+  reconnection raises it, and a payment over it finds no route; a cap below
+  the channel size is marked with a warning and a tooltip. Peers that set no
+  cap show "No limit". Saved column choices are kept.
+
+
   0.19.1-xbt.5: Automatic rebalancing waits longer after each failed round in
   a row for the same target (the usual wait, then 1 h, 2, 4, 8, up to 12 h);
   one success resets it. Before, a target with no route was retried every few
