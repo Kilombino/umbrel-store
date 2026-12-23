@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-kilojoin-relay
 category: bitcoin
 name: Kilojoin Relay
-version: "0.2.0"
+version: "0.2.1"
 tagline: A Nostr relay only for Kilojoin coinjoins, over Tor
 description: >-
   Kilojoin lets several people make one coinjoin together without a
@@ -75,10 +75,8 @@ backupIgnore:
   - data/run
   - data/run/*
 releaseNotes: >-
-  Sister relays: this relay now keeps in step with other Kilojoin relays over
-  Tor (by default Kilowallet's relay and a community Kilojoin Relay), so a
-  wallet that knows only one of them sees the pools of all of them. Add,
-  remove or reorder them on the app's page. Only Kilojoin events are
-  exchanged.
+  Sister relays: if the list includes this relay's own onion, the page now
+  shows it as "this relay (skipped)" instead of "connecting…" forever (it was
+  always skipped by the sync). Other sister relays sync as before.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
