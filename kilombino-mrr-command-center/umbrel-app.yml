@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.7.4"
+version: "1.7.5"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -90,6 +90,18 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.7.5: when MRR clearly refuses an automatic rental ("This rig is presently
+  unavailable": someone else took the rig), nothing was rented, so that rig is
+  skipped without counting it and the automatic rentals go on with the next
+  one; only a doubtful answer (timeout, lost connection, server error) still
+  switches them off. The automatic-rental fields save themselves when you
+  leave them (while renting for real, never half-typed), with an unsaved /
+  saving / saved note and the wrong field in red; turning on real renting
+  still asks first. Simulate now uses the values in the form without saving
+  them, and it never rents. Bigger Save and Simulate now buttons, in a bar
+  that stays at hand while editing, also on a phone.
+
+
   1.7.4: the blacklist can be exported and imported by rig ID. Export shows
   it as rig IDs, one per line with the rig's name and why it is there after a
   #, to copy or download; import takes pasted or uploaded rig IDs or MRR rig
