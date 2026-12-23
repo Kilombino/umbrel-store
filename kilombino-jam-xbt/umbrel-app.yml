@@ -4,7 +4,7 @@ manifestVersion: 1.3.0
 id: kilombino-jam-xbt
 category: bitcoin
 name: JoinBlaket
-version: "0.45.0-xbt1"
+version: "0.45.0-xbt2"
 tagline: CoinJoin on Bitcoin (BLAKE2b) with the Jam wallet
 description: >-
   JoinBlaket is JoinMarket-NG built for the Bitcoin (BLAKE2b) chain, with the
@@ -57,14 +57,13 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  JoinBlaket 0.45.0-xbt1, on JoinMarket-NG 0.45.0. Sturdier directories and
-  makers (memory limits; a few busy peers can no longer crowd out other
-  offers), fewer failed CoinJoins (the taker broadcasts itself if the makers do
-  not, a directory dropping mid-round no longer ends it, a restarted taker can
-  retry at once), a destination address of another network is refused before
-  any maker is contacted, and no more addresses, descriptors or seed words in
-  the logs. Everything JoinBlaket adds stays as it was, and it works with
-  makers, takers and directories still on 0.44.1-xbt7. Your wallets are kept.
-  Jam v2.0.0-beta.4-xbt14.
+  JoinBlaket 0.45.0-xbt2. On the Send page, when jar 0 (Apricot) only lets a
+  CoinJoin spend your largest deposit, you can now tick "Combine these coins
+  anyway". The CoinJoin then spends all the selected coins of jar 0 together,
+  even for a small amount, which also consolidates them. This links them
+  publicly as one owner's (there is a warning), and fidelity bonds are never
+  included. Also fixed: the Details button in Select UTXOs closed the dialog.
+  Works with makers and directories still on 0.45.0-xbt1. Your wallets are
+  kept. Jam v2.0.0-beta.4-xbt15.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
