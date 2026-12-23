@@ -3,7 +3,7 @@ manifestVersion: 1.3.0
 id: kilombino-mempool
 category: bitcoin
 name: Mempool Kilombino
-version: "3.2.1.6"
+version: "3.3.3.0"
 tagline: Mempool explorer for the Bitcoin BLAKE2b chain, by Kilombino
 description: >-
   The explorer that runs at mempool.kilombino.com, on your own Umbrel: blocks,
@@ -68,6 +68,15 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  3.3.3.0: upstream mempool v3.3.3 (images v3.3.3-k6). Newer Angular,
+  Node.js and nginx and the backend dependency security updates of v3.3.3.
+  Address pages show the balance history and UTXO counts from your Electrum
+  server, with limits so one huge address can't stall it. The mining pools
+  chart lists the DATUM miners under each pool. A transaction page opens with
+  full details on phones too. Mining pool list updated (Paperclip Pool link
+  and logo, M*A*S*H, Tyger Pool).
+
+
   3.2.1.6: signature icons (images v3.2.1-k5). Inputs signed with the
   unified sighash (0x21-0x23, 0xa1-0xa3, BLAKE2b replay protection) were
   labelled SIGHASH_DEFAULT and hidden; they now show as SIGHASH_ALL | UNIFIED
