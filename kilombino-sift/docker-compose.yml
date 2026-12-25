@@ -7,7 +7,7 @@ version: "3.7"
 # (8337 is the official Koel app's port) and the marker's log is written once
 # (see below).
 #
-# The image is upstream's Dockerfile at commit e81cc9f (tag sift_0.1.2_0) with
+# The image is upstream's Dockerfile at commit e995f60 (tag sift_0.1.3_0) with
 # python:3.11-slim pinned by digest, built reproducibly (SOURCE_DATE_EPOCH = the
 # commit time) for amd64 and arm64.
 #
@@ -24,7 +24,7 @@ services:
       APP_PORT: "8093"
 
   page:
-    image: ghcr.io/kilombino/sift:0.1.2@sha256:1e48df4bfb29e42972e5ef239062babdbe1f11bacf0050c6c8398898faa23524
+    image: ghcr.io/kilombino/sift:0.1.3@sha256:f381c02579934375d455122c35c9a39246617a8801fdf7cb5a413f713555d9d1
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 20s
@@ -44,7 +44,7 @@ services:
       SIFT_PAGE_PORT: "8093"
 
   marker:
-    image: ghcr.io/kilombino/sift:0.1.2@sha256:1e48df4bfb29e42972e5ef239062babdbe1f11bacf0050c6c8398898faa23524
+    image: ghcr.io/kilombino/sift:0.1.3@sha256:f381c02579934375d455122c35c9a39246617a8801fdf7cb5a413f713555d9d1
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 20s

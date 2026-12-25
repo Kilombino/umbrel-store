@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-sift
 category: bitcoin
 name: Sift
-version: "0.1.2"
+version: "0.1.3"
 tagline: Mark mempool spam so your Knots leaves it out of the blocks it builds
 icon: https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-sift/icon.svg
 description: >-
@@ -16,7 +16,7 @@ description: >-
 
   This is Maveth's Sift (github.com/Maveth/filter_sidecar, MIT), from
   Maveth's own Umbrel files. The changes are the app id, a prebuilt image
-  (built from Maveth's source, tag sift_0.1.2_0), two ports (the page is on
+  (built from Maveth's source, tag sift_0.1.3_0), two ports (the page is on
   7180 and the peer port on 18337, so it installs beside apps that already
   use 8093 and 8337) and the marker's log, which is now written once so the
   list of blocked transactions fills in. All credit to Maveth.
@@ -47,7 +47,7 @@ description: >-
   prioritisetransaction and getprioritisedtransactions, and with a whitelist
   switch on it can submit a transaction with sendrawtransaction and
   ignore_rejects. The Bitcoin Knots app in this store, Horizon BTC's Bitcoin
-  Knots and Paul Lamb's Knots (BLAKE2b) Companion all give it that.
+  Knots and Plumb, and Paul Lamb's Knots (BLAKE2b) Companion all give it that.
 
 
   SETTING IT UP
@@ -80,6 +80,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  First version in this store: Maveth's Sift 0.1.2. Peers now check that
-  they follow the same chain before exchanging data (protocol 2; other Sift
-  peers need 0.1.2 too), and dry run also skips submitting transactions.
+  Maveth's Sift 0.1.3. When the node restarts and writes a new RPC cookie,
+  Sift reads it again and carries on instead of failing every scan (setups
+  that use a cookie file; on Umbrel Sift uses the RPC user and password).
+  Horizon BTC's Plumb can be picked as the Bitcoin app, like Bitcoin Knots.
+  Rules, ports and the peer protocol are the same as in 0.1.2.
