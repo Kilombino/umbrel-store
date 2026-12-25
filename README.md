@@ -27,6 +27,7 @@ https://github.com/Kilombino/umbrel-store
 | [DATUM CONVOY](kilombino-datum-convoy) | CONVOY's DATUM Gateway v0.5.0beta with CONVOY #7, #4, #38 and #40 (Kilombino's own build), on the Bitcoin node you choose; stratum on 23338 |
 | [MRR Command Center](kilombino-mrr-command-center) | Rent BLAKE2b hashrate on MiningRigRentals by hand and check what each rental delivers to your DATUM CONVOY. Asks for your MRR API key after you sign in |
 | [Laguz Hub](kilombino-laguz) | PyBLØCK's Laguz Hub, unchanged (same images and digests), mirrored with PyBLØCK's permission: a self-custodial Lightning hub for the BLAKE2b chain (a fork of Alby Hub) with its own LND and Nostr Wallet Connect. Needs PATUM from the PyBLØCK store (`https://github.com/PyBLOCK-Bitcoin/PyBLOCK-Umbrel-Store`). Install it from one store only |
+| [Sift](kilombino-sift) | Maveth's Sift (MIT): marks mempool spam with `prioritisetransaction` so the blocks your Knots builds leave it out, with a rules page and optional exchange with other Sift nodes. Needs the node's full RPC access, which Umbrel gives it; page on 7180, peer port 18337 |
 
 ## Everything from this store
 
@@ -57,3 +58,5 @@ in each app's folder where Paul's files are copied). Bitcoin Knots is Horizon BT
 and Léo Haf's app. Lightning Stream is Lazarus's, unchanged.
 Laguz Hub is PyBLØCK's (`https://gitlab.com/astrolexis-group1/laguz`, Apache-2.0),
 unchanged, with their permission.
+Sift is Maveth's (`https://github.com/Maveth/filter_sidecar`, MIT; the license
+is in the app's folder), built from Maveth's source into `ghcr.io/kilombino/sift`.

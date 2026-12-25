@@ -1,0 +1,72 @@
+version: "3.7"
+
+# Maveth's Sift (https://github.com/Maveth/filter_sidecar, MIT), from its own
+# docker-compose.yml for Umbrel. Changes: the image is prebuilt (Umbrel's
+# community stores cannot build on the device) and pinned by digest, the
+# container names carry this app's id, the peer port on the host is 18337
+# (8337 is the official Koel app's port) and the marker's log is written once
+# (see below).
+#
+# The image is upstream's Dockerfile at commit e81cc9f (tag sift_0.1.2_0) with
+# python:3.11-slim pinned by digest, built reproducibly (SOURCE_DATE_EPOCH = the
+# commit time) for amd64 and arm64.
+#
+# Both services get the RPC user and password of the app picked for the
+# "bitcoin" dependency. Sift needs that full access: it calls
+# prioritisetransaction (and getprioritisedtransactions), and with a whitelist
+# switch on, sendrawtransaction with ignore_rejects. No bitcoin.conf is written
+# and the node is never restarted.
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: kilombino-sift_page_1
+      APP_PORT: "8093"
+
+  page:
+    image: ghcr.io/kilombino/sift:0.1.2@sha256:1e48df4bfb29e42972e5ef239062babdbe1f11bacf0050c6c8398898faa23524
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 20s
+    command: ["/opt/sift/start-umbrel.sh", "page"]
+    volumes:
+      # config.json (written on every start from the variables below, mode 600),
+      # rules.json (the rules page saves here), the peer list and the log
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      APP_BITCOIN_NODE_IP: ${APP_BITCOIN_NODE_IP:-}
+      APP_BITCOIN_RPC_PORT: ${APP_BITCOIN_RPC_PORT:-}
+      APP_BITCOIN_RPC_USER: ${APP_BITCOIN_RPC_USER:-}
+      APP_BITCOIN_RPC_PASS: ${APP_BITCOIN_RPC_PASS:-}
+      SIFT_ANNOUNCE: ${SIFT_ANNOUNCE:-}
+      SIFT_DRY_RUN: ${SIFT_DRY_RUN:-}
+      SIFT_NAME: ${SIFT_NAME:-}
+      SIFT_PAGE_PORT: "8093"
+
+  marker:
+    image: ghcr.io/kilombino/sift:0.1.2@sha256:1e48df4bfb29e42972e5ef239062babdbe1f11bacf0050c6c8398898faa23524
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 20s
+    # Upstream's start-umbrel.sh appends the marker's output to /data/sidecar.log,
+    # and sidecar.py already copies its output there (SIFT_DIR=/data), so every
+    # line was written twice, garbled, and the page's "Spam txs recently
+    # blocked" list stayed at 0. Same script without that redirect: the log is
+    # written once and the output also goes to the container log.
+    command:
+      - /bin/sh
+      - -c
+      - "sed 's# >> /data/sidecar.log 2>&1$$##' /opt/sift/start-umbrel.sh > /tmp/start-umbrel.sh && exec /bin/sh /tmp/start-umbrel.sh sidecar"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    ports:
+      # other Sift nodes dial this one here (only peers you add on the page)
+      - "18337:8337"
+    environment:
+      APP_BITCOIN_NODE_IP: ${APP_BITCOIN_NODE_IP:-}
+      APP_BITCOIN_RPC_PORT: ${APP_BITCOIN_RPC_PORT:-}
+      APP_BITCOIN_RPC_USER: ${APP_BITCOIN_RPC_USER:-}
+      APP_BITCOIN_RPC_PASS: ${APP_BITCOIN_RPC_PASS:-}
+      SIFT_ANNOUNCE: ${SIFT_ANNOUNCE:-}
+      SIFT_DRY_RUN: ${SIFT_DRY_RUN:-}
+      SIFT_NAME: ${SIFT_NAME:-}

@@ -1,0 +1,85 @@
+manifestVersion: 1.1
+id: kilombino-sift
+category: bitcoin
+name: Sift
+version: "0.1.2"
+tagline: Mark mempool spam so your Knots leaves it out of the blocks it builds
+icon: https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-sift/icon.svg
+description: >-
+  Sift watches the mempool of the Bitcoin app you connect and marks the
+  transactions its rules name, so the block templates your node builds leave
+  them out. It does not change the node's settings, does not write
+  bitcoin.conf and does not restart the node. It is useful when you mine with
+  your own templates (DATUM, for example); it does not stop the node from
+  relaying anything.
+
+
+  This is Maveth's Sift (github.com/Maveth/filter_sidecar, MIT), from
+  Maveth's own Umbrel files. The changes are the app id, a prebuilt image
+  (built from Maveth's source, tag sift_0.1.2_0), two ports (the page is on
+  7180 and the peer port on 18337, so it installs beside apps that already
+  use 8093 and 8337) and the marker's log, which is now written once so the
+  list of blocked transactions fills in. All credit to Maveth.
+
+
+  HOW IT MARKS
+
+
+  A marked transaction gets a fee delta of -1,000,000,000,000,000 sats with
+  prioritisetransaction: it stays in the mempool, and the node leaves it out
+  of the blocks it picks by fee. Turning a rule off, or a whitelist match, lifts the mark.
+  Marks live in the node's mempool, so they survive a restart of the node if
+  it saves its mempool.
+
+
+  Bitcoin Knots also keeps part of each block (blockprioritysize, 100,000
+  bytes by default) for transactions that spend old coins, whatever their
+  fee, and a marked transaction can still get in there. To keep marked
+  transactions out of that part too, set blockprioritysize=0 in the node's
+  settings.
+
+
+  RPC ACCESS
+
+
+  Sift uses the RPC user and password of the Bitcoin app picked for the
+  bitcoin dependency, which has full access. It needs it: it calls
+  prioritisetransaction and getprioritisedtransactions, and with a whitelist
+  switch on it can submit a transaction with sendrawtransaction and
+  ignore_rejects. The Bitcoin Knots app in this store, Horizon BTC's Bitcoin
+  Knots and Paul Lamb's Knots (BLAKE2b) Companion all give it that.
+
+
+  SETTING IT UP
+
+
+  Open the app: the rules page lists every rule with what it catches. The
+  first start copies Maveth's example rules, and several of them are on, so
+  look through the page before you mine with this node. Saving writes this
+  app's rules file only.
+
+
+  Sift talks to other Sift nodes. By default (Search Bitcoin peers, in the
+  gear) it tries to reach a Sift beside each peer your node connected out
+  to, at the peer's port plus 4; untick it to only use the peers you add yourself.
+  Other Sift nodes reach this one on port 18337: to be dialled, put this
+  Umbrel's address and port 18337 under Published address in the gear.
+developer: Maveth
+website: https://github.com/Maveth/filter_sidecar
+submitter: Kilombino (app by Maveth)
+submission: https://github.com/Kilombino/umbrel-store
+dependencies:
+  - bitcoin
+repo: https://github.com/Maveth/filter_sidecar
+support: https://github.com/Maveth/filter_sidecar/issues
+port: 7180
+gallery:
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-sift/gallery/1.png
+  - https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-sift/gallery/2.png
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  First version in this store: Maveth's Sift 0.1.2. Peers now check that
+  they follow the same chain before exchanging data (protocol 2; other Sift
+  peers need 0.1.2 too), and dry run also skips submitting transactions.
