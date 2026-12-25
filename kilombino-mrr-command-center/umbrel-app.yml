@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.7.7"
+version: "1.7.8"
 tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
@@ -90,6 +90,15 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.7.8: webhooks: send the panel's notices to ntfy, Discord or any JSON
+  endpoint as well, optional like Telegram and Nostr, with a test button per
+  webhook. Rental audit: with a read-only MRR API key, the panel no longer
+  tries to reassign workers; rentals on a shared worker are no longer shown as
+  measured, and a calm note explains what to do. Set your MRR pool user to
+  address.mrr{#rnid} and every rental gets its own worker, with no write
+  permission needed.
+
+
   1.7.7: the expected earnings no longer drop to 0 sats a day. Some mempool
   builds for Bitcoin BLAKE2b (the Umbrel app) report the current difficulty as
   hashes per block, 2^32 times the usual value, so the estimate came out as 0;
