@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.1-xbt.7"
+version: "0.19.1-xbt.8"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -50,6 +50,15 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.1-xbt.8: Coin control in on-chain sends: choose exactly which coins
+  are spent (amount, address, bc1q/bc1p type and confirmations shown; with
+  Send all, all the ticked coins minus the fee), and the review lists each
+  coin spent and the change address. The send form, the coin control channel
+  open and CPFP let you choose bc1q or bc1p change for that operation. The
+  send form's fee is what the send will pay, and the header fits one line
+  from 1600 px.
+
+
   0.19.1-xbt.7: New page "HTLCs in flight": every pending HTLC with its
   direction, amount, expiry and blocks left, and whether it is a forward (with
   the other side), a payment of this node or one paid to it; the header shows
