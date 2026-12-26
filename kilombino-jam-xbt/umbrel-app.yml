@@ -4,7 +4,7 @@ manifestVersion: 1.3.0
 id: kilombino-jam-xbt
 category: bitcoin
 name: JoinBlaket
-version: "0.45.0-xbt5"
+version: "0.45.0-xbt6"
 tagline: CoinJoin on Bitcoin (BLAKE2b) with the Jam wallet
 description: >-
   JoinBlaket is JoinMarket-NG built for the Bitcoin (BLAKE2b) chain, with the
@@ -57,13 +57,11 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  JoinBlaket 0.45.0-xbt5. New in Earn: "Use all jars together" (off by
-  default). On, one CoinJoin can take coins from several of your jars, so your
-  offer becomes what all your jars add up to instead of your biggest jar; it
-  links your own coins of different jars publicly (takers are not affected)
-  and applies when Earn starts again. Fidelity bonds and frozen coins are never
-  used. New in Send: "Combine coins from several jars" now also works for
-  CoinJoins (your inputs get linked, the CoinJoin output keeps its privacy).
-  Your wallets are kept. Jam v2.0.0-beta.4-xbt18.
+  JoinBlaket 0.45.0-xbt6. When you combine coins from several jars, "Select
+  UTXOs" lists the coins of all the chosen jars and you pick exactly which ones
+  to spend (nothing gets frozen). If they come from two or more jars, the change
+  goes to Apricot, to the full address shown before you confirm. Sweep sends
+  exactly the picked coins, without change. Also for CoinJoins. Your wallets
+  are kept. Jam v2.0.0-beta.4-xbt19.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
