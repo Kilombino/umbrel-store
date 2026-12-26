@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.1-xbt.6"
+version: "0.19.1-xbt.7"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -50,6 +50,18 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.1-xbt.7: New page "HTLCs in flight": every pending HTLC with its
+  direction, amount, expiry and blocks left, and whether it is a forward (with
+  the other side), a payment of this node or one paid to it; the header shows
+  the HTLCs in flight and outbound and inbound liquidity. In Channels the
+  channel id column can be hidden and a new column "Announces 517" (hidden by
+  default) says whether the peer sets the splice in-flight cap feature bit.
+  New setting On-chain change: P2WPKH (bc1q, default) or P2TR for the change
+  of every transaction ThunderHub builds; on-chain sends, coin control opens,
+  CPFP and splices show the full change address and type before signing.
+  Coin lists leave out coins spent by unconfirmed transactions.
+
+
   0.19.1-xbt.6: New "In-flight cap" column group in Channels, hidden by
   default (turn it on in Columns): "Ours" is the most we can have in payments
   in flight on the channel at once, "Peer's" the most the peer can send to
