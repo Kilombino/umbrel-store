@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.15.1"
+version: "0.16.0"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -41,8 +41,9 @@ description: >-
 
   A switch at the top holds up to three wallets under the same password: HOT
   (it signs), WATCH (an xpub; it sends by PSBT) and JM, your Jam (JoinMarket)
-  wallet read-only from Jam's export: its five jars and their coins, what it
-  earned as a maker, and your fidelity bonds, with an alert 7 days before one
+  wallet read-only from Jam's export: all five jars or one at a time, with
+  their activity, coins, mined rewards and addresses, each jar's balance, what
+  it earned as a maker, and your fidelity bonds, with an alert 7 days before one
   unlocks, when it unlocks and when it no longer counts (on the page, and
   through your own Telegram bot if you set one).
 
@@ -56,7 +57,9 @@ description: >-
   you add, such as your own Kilojoin Relay app), with blind outputs (Kilojoin v3): nobody, not
   even a pool's creator, can tell whose mixed output is whose, and asynchronous
   rounds (Kilojoin v6) for people who answer hours apart, with alerts in the browser and through your
-  own Telegram bot. Ark gives you payments to Ark addresses and Lightning
+  own Telegram bot. If a round you signed gets stuck, an hour later you can
+  spend the stuck coin like any other, or RELEASE MY COIN moves it back to a new
+  address of your own with the fee you pick. Ark gives you payments to Ark addresses and Lightning
   through the Paperclip Ark server (ark.paperclippool.xyz), with the same
   words as the wallet. Ark reads the chain from the node only if it has
   txindex on: the Bitcoin Knots app has it by default (unless you turn on
@@ -110,15 +113,17 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  The ADDRESSES tab now shows an address as used only when a transaction that
-  still stands paid it, as an Electrum wallet (and Kilowallet on Android) sees
-  it. Change addresses set aside for Kilojoin pools, JoinBlaket payments or
-  sends that never went out no longer show as "used · empty now", and payments
-  that never happened (a failed Kilojoin round, a send replaced by RBF, a
-  transaction dropped or abandoned) no longer count. A spent Kilojoin output to
-  your own address now shows as used, and after a restore the next receive
-  address is always past every address one of your transactions paid. Balances,
-  coins and the addresses being watched were never affected. Kilowallet 1.7.8
-  inside (server 0.15.1).
+  RELEASE MY COIN replaces FREE MY COIN: an hour after a Kilojoin round you
+  signed got stuck (its time to sign ended without every signature), its card
+  sends that round's coins to a new address of your own of the pool's type, in
+  a transaction of their own with the fee you pick (replaceable). The round
+  then can never go out, and it leaves the Pools tab as soon as that spend is
+  seen. Nobody else's coins are touched. Or spend a coin stuck in a pool from
+  COINS or coin control ("Coin stuck in a pool — spend it to unlock it"):
+  SPEND IT opens SEND with it ticked, and the round leaves the Pools tab as
+  soon as that spend is seen. The JM (Jam) wallet gets the app's tabs: ALL
+  JARS or one jar with ACTIVITY, COINS, MINED and ADDRESSES, and below 5 JARS,
+  EARNINGS and BONDS. RECEIVE says to send only Bitcoin BLAKE2b (BTC) there.
+  Kilowallet 1.8.1 inside (server 0.16.0).
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
