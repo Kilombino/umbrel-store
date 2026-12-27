@@ -17,9 +17,11 @@ version: "3.7"
 # NODE FILTER is on, and with a whitelist switch on, sendrawtransaction with
 # ignore_rejects. No bitcoin.conf is written and the node is never restarted.
 #
-# NODE FILTER (in the gear, on by default since 0.1.8) disconnects every peer
-# that does not advertise BLAKE2B, outbound ones too, except manual addnode
-# peers and up to 2 inbound Satoshi 32.1.0+ peers. Kept as Maveth ships it.
+# NODE FILTER (in the gear, on by default since 0.1.8) looks at the chain
+# first (since 0.1.10): on a BLAKE2b node it disconnects every peer that does
+# not advertise BLAKE2B, outbound ones too, except manual addnode peers and up
+# to 2 inbound Satoshi 32.1.0+ peers; on a SHA-256 node it keeps the node's
+# peers and only 2 BLAKE2B peers. Kept as Maveth ships it.
 
 services:
   app_proxy:

@@ -70,12 +70,12 @@ description: >-
 
 
   The gear has a NODE FILTER checkbox (from FlyTheElephant's
-  bitcoin-peer-manager). When it is on, Sift disconnects every peer of your
-  node that does not advertise BLAKE2B, outbound peers too; only manual
-  addnode peers and up to 2 inbound Satoshi 32.1.0 or newer peers stay. It
-  is on by default. Sift is meant for Bitcoin BLAKE2b nodes, whose peers
-  advertise BLAKE2B; on a node whose peers do not, it leaves the node with
-  almost no peers, so untick it there.
+  bitcoin-peer-manager), on by default. It looks at the node's chain first.
+  On a Bitcoin BLAKE2b node it disconnects every peer that does not
+  advertise BLAKE2B, outbound peers too; only manual addnode peers and up
+  to 2 inbound Satoshi 32.1.0 or newer peers stay. On a SHA-256 node it
+  keeps the node's own peers and lets at most 2 BLAKE2B peers stay. Manual
+  addnode peers always stay. Untick it to leave the node's peers alone.
 
 
   BITCOIN.CONF
@@ -102,10 +102,10 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Maveth's Sift 0.1.10 (from 0.1.9). The next block legend shows that block
-  height. NODE FILTER reads the chain first. A BLAKE2b node keeps the old
-  peer rule. A SHA-256 node keeps its own peers and only two BLAKE2B peers.
-  A missing Knots switch is not treated as on, so that card can be tested.
-  NODE FILTER, in the gear, disconnects every peer that does not advertise
-  BLAKE2B (manual addnode peers and up to 2 inbound Satoshi 32.1.0+ peers
-  stay); untick it on a node whose peers do not.
+  Maveth's Sift 0.1.10 (from 0.1.9). The next block legend shows that
+  block's height. NODE FILTER now looks at the node's chain first: on a
+  BLAKE2b node it keeps the old rule (peers without BLAKE2B are
+  disconnected, apart from manual addnode peers and up to 2 inbound Satoshi
+  32.1.0+ peers); on a SHA-256 node it keeps the node's own peers and lets
+  only two BLAKE2B peers stay. A Knots switch that is missing is no longer
+  taken as on.
