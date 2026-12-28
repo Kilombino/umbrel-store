@@ -7,7 +7,7 @@ version: "3.7"
 # (8337 is the official Koel app's port) and the Bitcoin data directory is
 # mounted in the page only (see below).
 #
-# The image is upstream's Dockerfile at commit 49930dd (tag sift_0.1.11_0) with
+# The image is upstream's Dockerfile at commit ec34596 (tag sift_0.1.12_0) with
 # python:3.11-slim pinned by digest, built reproducibly (SOURCE_DATE_EPOCH = the
 # commit time) for amd64 and arm64.
 #
@@ -30,7 +30,7 @@ services:
       APP_PORT: "8093"
 
   page:
-    image: ghcr.io/kilombino/sift:0.1.11@sha256:a99bf8a873699c4daee4d96543bf736b660c2f482e0e9ff5f6e95df1c339957d
+    image: ghcr.io/kilombino/sift:0.1.12@sha256:428a51bb69ee69b9c3bc1b8801134ef9e88ae89429f077f35e68b49083d7e758
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 20s
@@ -61,7 +61,7 @@ services:
       SIFT_BITCOIN_CONF: /bitcoin/bitcoin.conf
 
   marker:
-    image: ghcr.io/kilombino/sift:0.1.11@sha256:a99bf8a873699c4daee4d96543bf736b660c2f482e0e9ff5f6e95df1c339957d
+    image: ghcr.io/kilombino/sift:0.1.12@sha256:428a51bb69ee69b9c3bc1b8801134ef9e88ae89429f077f35e68b49083d7e758
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 20s
