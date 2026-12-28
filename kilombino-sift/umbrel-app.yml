@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-sift
 category: bitcoin
 name: Sift
-version: "0.1.10"
+version: "0.1.11"
 tagline: Mark mempool spam so your Knots leaves it out of the blocks it builds
 icon: https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-sift/icon.svg
 description: >-
@@ -16,7 +16,7 @@ description: >-
 
   This is Maveth's Sift (github.com/Maveth/filter_sidecar, MIT), from
   Maveth's own Umbrel files. The changes are the app id, a prebuilt image
-  (built from Maveth's source, tag sift_0.1.10_0), two ports (the page is on
+  (built from Maveth's source, tag sift_0.1.11_0), two ports (the page is on
   7180 and the peer port on 18337, so it installs beside apps that already
   use 8093 and 8337) and the Bitcoin app's data directory mounted
   read-only in the page only. All credit to Maveth.
@@ -102,10 +102,6 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Maveth's Sift 0.1.10 (from 0.1.9). The next block legend shows that
-  block's height. NODE FILTER now looks at the node's chain first: on a
-  BLAKE2b node it keeps the old rule (peers without BLAKE2B are
-  disconnected, apart from manual addnode peers and up to 2 inbound Satoshi
-  32.1.0+ peers); on a SHA-256 node it keeps the node's own peers and lets
-  only two BLAKE2B peers stay. A Knots switch that is missing is no longer
-  taken as on.
+  Maveth's Sift 0.1.11 (from 0.1.10). NODE FILTER runs on its own about
+  every 15 seconds, even when listen is empty. It does not open the peer
+  directory port. The chain check and the same peer exemptions stay.
