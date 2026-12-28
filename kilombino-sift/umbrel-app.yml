@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-sift
 category: bitcoin
 name: Sift
-version: "0.1.12"
+version: "0.1.13"
 tagline: Mark mempool spam so your Knots leaves it out of the blocks it builds
 icon: https://raw.githubusercontent.com/Kilombino/umbrel-store/master/kilombino-sift/icon.svg
 description: >-
@@ -16,7 +16,7 @@ description: >-
 
   This is Maveth's Sift (github.com/Maveth/filter_sidecar, MIT), from
   Maveth's own Umbrel files. The changes are the app id, a prebuilt image
-  (built from Maveth's source, tag sift_0.1.12_0), two ports (the page is on
+  (built from Maveth's source, tag sift_0.1.13_0), two ports (the page is on
   7180 and the peer port on 18337, so it installs beside apps that already
   use 8093 and 8337) and the Bitcoin app's data directory mounted
   read-only in the page only. All credit to Maveth.
@@ -102,7 +102,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Maveth's Sift 0.1.12 (from 0.1.11). Package-paid no longer adds a flat
-  1000 sats to a clean low-fee parent. It only removes a spam mark. Fan-out
-  can require each kept output to be under a sat line. Zero leaves the value
-  unchecked. The dust-spray output count slider goes to 200.
+  Maveth's Sift 0.1.13 (from 0.1.12). Sift remembers a whitelist priority it
+  added and removes that amount when the transaction leaves the whitelist or
+  the mempool. The list is sidecar.boosted.json beside the peer file, and it
+  is reloaded after a restart. A priority set by hand on the node is left
+  alone.
