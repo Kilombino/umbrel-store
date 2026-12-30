@@ -2,7 +2,7 @@ manifestVersion: 1.3.0
 id: kilombino-roblosats-coordinator
 category: bitcoin
 name: Roblosats Coordinator
-version: "0.9.17.4"
+version: "0.9.19"
 tagline: Run your own Roblosats coordinator on Bitcoin (BLAKE2b)
 description: >-
   Run a coordinator of Roblosats, the P2P exchange of the Bitcoin BLAKE2b
@@ -79,6 +79,17 @@ description: >-
   https://github.com/Kilombino/roblosats-deploy/blob/roblosats/COORDINATOR.md
   first.
 releaseNotes: >-
+  0.9.19: Roblosats 0.9.19. Reward withdrawals can no longer get stuck: the
+  server now waits 90 s for a request (it waited 30 s, as long as the reward
+  payment itself, and a slow payment was cut off halfway with the robot's
+  rewards taken out), the reward payment gives up waiting after 20 s, and
+  every 5 minutes the coordinator asks your Lightning node how any unfinished
+  withdrawal ended: paid, or the rewards go back to the robot, once.
+  Malformed requests get a clear error instead of a server error, dispute
+  statements with the chat attached arrive exactly as written, and the Nostr
+  relays reconnect more reliably. No database migrations.
+
+
   0.9.17.4: the Bitcoin node is detected. Without a Knots app picked for
   this app in Umbrel, it uses the one installed: Knots (BLAKE2b) Companion,
   Bitcoin Knots from this store, Bitcoin Knots from the Horizon BTC store or

@@ -16,7 +16,7 @@ version: "3.7"
 # settings, secrets, the database, the onion), and Umbrel never overwrites what is already there.
 
 x-roblosats: &roblosats
-  image: ghcr.io/kilombino/roblosats-coordinator:0.9.17-1@sha256:f9f03dbfe818cdfe83b9da77fa1572ee6f4ee134b2e48b6f4e0b4f11a9e6aec9
+  image: ghcr.io/kilombino/roblosats-coordinator:0.9.19@sha256:a02aa00c341870fe3296c80670d0b7861b933b784bc5e7726a59e948292c16fe
   restart: on-failure
   network_mode: service:tor
   entrypoint: ["/umbrel/run.sh"]
@@ -81,7 +81,9 @@ x-roblosats: &roblosats
     EXP_TAKER_BOND_INVOICE: "200"
     PROPORTIONAL_ROUTING_FEE_LIMIT: "0.001"
     MIN_FLAT_ROUTING_FEE_LIMIT_REWARD: "2"
-    REWARDS_TIMEOUT_SECONDS: "30"
+    # paid inside the request: well below gunicorn --timeout 90 and nginx 60 s
+    REWARDS_TIMEOUT_SECONDS: "20"
+    REWARD_RECONCILE_AFTER_SECONDS: "300"
     PAYOUT_TIMEOUT_SECONDS: "90"
     DEBUG_PERMISSIONED_PAYOUTS: "False"
     ALLOW_SELF_KEYSEND: "False"
@@ -147,7 +149,7 @@ services:
       SKIP_COLLECT_STATIC: ""
       ADMIN_PASSWORD: "${APP_PASSWORD}"
       LOG_TO_CONSOLE: "1"
-    command: ["gunicorn", "--bind", "127.0.0.1:8000", "--max-requests", "1000", "--max-requests-jitter", "200", "-w", "2", "robosats.wsgi:application"]
+    command: ["gunicorn", "--bind", "127.0.0.1:8000", "--timeout", "90", "--max-requests", "1000", "--max-requests-jitter", "200", "-w", "2", "robosats.wsgi:application"]
     # An order in progress holds hold invoices: give everything time to stop cleanly.
     stop_grace_period: 1m
 
