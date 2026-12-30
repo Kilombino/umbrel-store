@@ -13,7 +13,8 @@
     "pool_address": "",
     "coinbase_tag_primary": "DATUM CONVOY on Umbrel",
     "coinbase_tag_secondary": "DATUM CONVOY on Umbrel",
-    "pow_algorithm": "auto"
+    "pow_algorithm": "auto",
+    "solo_xor_mask": true
   },
   "stratum": {
     "listen_port": 23338,

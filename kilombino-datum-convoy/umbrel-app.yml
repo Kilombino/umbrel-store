@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-datum-convoy
 category: bitcoin
 name: DATUM CONVOY
-version: "0.5.0.1"
+version: "0.5.0.2"
 tagline: Mine the BLAKE2b chain with a Sia-style ASIC you already own
 description: >-
   ⚙️ Please read the important setup instructions at the bottom of this page.
@@ -10,10 +10,13 @@ description: >-
 
   DATUM CONVOY is CONVOY's DATUM Gateway v0.5.0beta
   (github.com/CONVOYMining/datum_gateway), the gateway CONVOY and Lazarus pools
-  speak on this chain, built by Kilombino with four CONVOY pull requests not
+  speak on this chain, built by Kilombino with five CONVOY pull requests not
   released yet: #7 names the miner that found a block, #4 logs the node's error
-  reply, #38 makes the template RPC timeout configurable (15 seconds by default)
-  and #40 replaces the current job as soon as a new template or split arrives.
+  reply, #38 makes the template RPC timeout configurable (15 seconds by default),
+  #40 replaces the current job as soon as a new template or split arrives and
+  #63 masks solo work with an XOR key that never leaves the gateway, so a
+  hasher (rented hashrate, for example) cannot tell which share is a block and
+  withhold it.
   It is the same build Kilombino mines with. The app is Paul Lamb's Datum
   (BLAKE2b) Companion, with all the credit to Paul, CONVOY and OCEAN; it runs
   CONVOY's gateway as it is rather than Paul's build of it.
@@ -110,6 +113,16 @@ description: >-
   pool host is blank. NON-POOLED MINING!".
 
 
+  ### Solo XOR mask (anti block withholding)
+
+
+  When mining solo, every job is masked with a random key held only by the
+  gateway, so the hasher cannot see which of its shares would be a block. It is
+  on by default and pooled work is not affected. To turn it off, set
+  `"solo_xor_mask": false` under `"mining"` in this app's
+  `data/settings/datum_gateway_config.json` and restart the app.
+
+
   ### Connecting your miner
 
 
@@ -162,8 +175,11 @@ path: ""
 defaultUsername: "admin"
 deterministicPassword: true
 releaseNotes: >-
-  First release in Kilombino's store: CONVOY's DATUM Gateway v0.5.0beta with
-  CONVOY #7, #4, #38 and #40, using the Bitcoin node you choose.
+  Adds CONVOY #63: solo work is now masked with a random XOR key that never
+  leaves the gateway, so hashers (rented hashrate, for example) cannot see which
+  share is a block and withhold it. On by default (mining.solo_xor_mask); pooled
+  work is unchanged. Still CONVOY's DATUM Gateway v0.5.0beta with #7, #4, #38
+  and #40.
 
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
