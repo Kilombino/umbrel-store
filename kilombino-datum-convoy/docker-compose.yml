@@ -29,7 +29,7 @@ services:
     # `<tag>@sha256:<digest>`; a tag alone can be moved, and Umbrel will happily
     # pull whatever it points at on a later install. The digest goes in once the
     # image is published, because it does not exist until then.
-    image: ghcr.io/kilombino/datum-convoy:0.5.0-k2@sha256:408f66326359ecfca9dc0f0a302b94fab3fab8b0beea041ade7ade3573a1be84
+    image: ghcr.io/kilombino/datum-convoy:0.5.0-k3@sha256:f8473dffc05430e4f155017e4534a382b4c7e0e33110e6b9e8bd2a404fbab8d1
     entrypoint: ["/usr/local/bin/datum_gateway"]
     command: ["-c", "/app/conf/datum_gateway_config.json"]
     user: 1000:1000
