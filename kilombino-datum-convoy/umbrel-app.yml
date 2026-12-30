@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-datum-convoy
 category: bitcoin
 name: DATUM CONVOY
-version: "0.5.0.3"
+version: "0.5.0.4"
 tagline: Mine the BLAKE2b chain with a Sia-style ASIC you already own
 description: >-
   ⚙️ Please read the important setup instructions at the bottom of this page.
@@ -175,12 +175,8 @@ path: ""
 defaultUsername: "admin"
 deterministicPassword: true
 releaseNotes: >-
-  The home-screen widget now works: it shows the gateway's connections and
-  hashrate. Also in this version, CONVOY #63: solo work is now masked with a random XOR key that never
-  leaves the gateway, so hashers (rented hashrate, for example) cannot see which
-  share is a block and withhold it. On by default (mining.solo_xor_mask); pooled
-  work is unchanged. Still CONVOY's DATUM Gateway v0.5.0beta with #7, #4, #38
-  and #40.
+  Initialise libsodium explicitly on solo gateways before the first XOR key
+  (review on CONVOY PR #63); keys were already random.
 
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
