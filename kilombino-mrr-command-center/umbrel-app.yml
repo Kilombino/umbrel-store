@@ -2,12 +2,12 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.7.9"
-tagline: Rent BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
+version: "1.8.1"
+tagline: Buy BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
-  A dashboard for renting hashrate on MiningRigRentals (MRR) and pointing it at
-  your own DATUM gateway, and for checking that what you pay for is what
-  arrives. In English, Spanish, Portuguese, French, German and Italian.
+  A dashboard for buying hashrate on MiningRigRentals (MRR), by renting the
+  hashmakers' machines, and pointing it at your own DATUM gateway, and for
+  checking that what you pay for is what arrives. In English, Spanish, Portuguese, French, German and Italian.
 
 
   WHAT IT SHOWS
@@ -90,6 +90,15 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.8.1: the panel now says bought hashrate (only the machines are rented) and
+  calls the people who rent out rigs (MRR owners, PyBLØCK and P2Hash sellers)
+  hashmakers, in every text and notice and in all six languages. Under "Te
+  queda hashrate comprado..." a fold, closed by default, lists your rentals in
+  the order they end, with one positive column counting down the bought
+  hashrate you have left after each machine ends, and a projected step chart
+  until the last one ends. No negative numbers, and it fits a phone.
+
+
   1.7.9: the market table of the manual rental card now shows the price per TH
   and day first, then the price per hour with the MRR fee, hashrate, hours,
   RPI, recent performance, the 24 h graph and the region. The rig comes last,
