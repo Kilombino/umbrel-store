@@ -2,7 +2,7 @@ manifestVersion: 2
 id: kilombino-roblosats
 category: bitcoin
 name: Roblosats
-version: "0.9.19"
+version: "0.9.20"
 tagline: Simple and private P2P exchange for Bitcoin (BLAKE2b)
 description: >-
   Roblosats is RoboSats for the Bitcoin BLAKE2b chain (BTC): a simple and
@@ -34,6 +34,15 @@ description: >-
   Lightning Fork with ThunderHub XBT, or any wallet that pays BLAKE2b
   Lightning invoices).
 releaseNotes: >-
+  Roblosats 0.9.20: when your counterpart asks to cancel the trade by
+  agreement, the alert has the buttons to accept it or keep trading (before,
+  accepting was hidden in the chat's "…" menu, now called "Options"). Once the
+  payment is marked as sent the app no longer asks to accept a cancellation
+  that the coordinator would refuse. The chat no longer goes silent when you
+  have several robots with open orders (one Nostr subscription per relay for
+  all of them), and in API mode each chat message is decrypted only once.
+
+
   Roblosats 0.9.19: the Nostr relays reconnect more reliably (a silent relay
   is detected and opened again) and the order book shows how many relays are
   connected; the book no longer loses open orders when there are many status
