@@ -2,7 +2,7 @@ manifestVersion: 1.3.0
 id: kilombino-roblosats-coordinator
 category: bitcoin
 name: Roblosats Coordinator
-version: "0.9.19.1"
+version: "0.9.21.1"
 tagline: Run your own Roblosats coordinator on Bitcoin (BLAKE2b)
 description: >-
   Run a coordinator of Roblosats, the P2P exchange of the Bitcoin BLAKE2b
@@ -79,6 +79,14 @@ description: >-
   https://github.com/Kilombino/roblosats-deploy/blob/roblosats/COORDINATOR.md
   first.
 releaseNotes: >-
+  0.9.21.1: Roblosats coordinator 0.9.21-c1. Collaborative cancel requests are
+  cleared when the buyer confirms the payment as sent (and when that is
+  undone), so a cancel after that needs a new request and its acceptance. A
+  taker of a range order sees the amount it is taking (not the order's
+  maximum) before its bond locks. The web client it serves is Roblosats 0.9.21.
+  No database migrations.
+
+
   0.9.19.1: the coordinator's Nostr relay accepts 20 subscriptions per
   connection (it was 3). In the app's Nostr chat mode each robot in a user's
   garage needs one, plus one for the order book: with three or more robots the
