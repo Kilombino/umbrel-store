@@ -2,7 +2,7 @@ manifestVersion: 2
 id: kilombino-roblosats
 category: bitcoin
 name: Roblosats
-version: "0.9.21"
+version: "0.9.22"
 tagline: Simple and private P2P exchange for Bitcoin (BLAKE2b)
 description: >-
   Roblosats is RoboSats for the Bitcoin BLAKE2b chain (BTC): a simple and
@@ -34,6 +34,13 @@ description: >-
   Lightning Fork with ThunderHub XBT, or any wallet that pays BLAKE2b
   Lightning invoices).
 releaseNotes: >-
+  Roblosats 0.9.22: coins as icons (the gold ₿ coin for Bitcoin, the black ₿
+  coin for Spamcoin, a small winged bolt over Lightning) on amounts, payment
+  methods, currencies and the trade summary; taking a 丰 sat range order, what
+  you send and receive and the bond show the amount being taken, not the
+  order's maximum.
+
+
   Roblosats 0.9.21: a visible "Collaborative cancel" button in the trade chat
   (before the payment is marked as sent); the confirmation warns the buyer not
   to accept or ask if the payment was already sent, and the seller to accept
