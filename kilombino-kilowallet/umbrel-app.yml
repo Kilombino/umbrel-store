@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.16.3"
+version: "0.16.4"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -113,14 +113,12 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  ROBLO with the Roblosats client v0.9.20, as in Kilowallet 1.8.8: when your
-  counterpart asks to cancel the trade by agreement, the alert has Accept
-  cancellation and Keep trading (before, accepting was hidden in the chat's
-  "…" menu, which now says Options); once the payment is marked as sent the
-  tab no longer asks you to accept a cancellation the coordinator would
-  refuse; the chat of a robot no longer goes silent when several robots have
-  open orders (one Nostr subscription per relay for all of them); in API mode
-  each chat message is decrypted once. Kilowallet 1.8.8 inside (server
-  0.16.3).
+  Kilowallet 1.8.9 inside (server 0.16.4): movements say where they went or
+  came from (JAM, WATCH, HOT, SELF, EXTERNAL, LIGHTNING, ARK, POOL, MINING, CJ,
+  JB), worked out only from what the wallet already knows; pools show done from
+  the first confirmation and always show the minimum of people; a clearer
+  arrow on each movement. ROBLO with the Roblosats client v0.9.21: a visible
+  Collaborative cancel button, Keep trading / Accept cancellation in the alert
+  with warnings by role, nothing offered once the payment is confirmed as sent.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
