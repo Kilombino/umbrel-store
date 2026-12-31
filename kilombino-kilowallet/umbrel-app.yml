@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.16.2"
+version: "0.16.3"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -113,13 +113,14 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  ROBLO with the Roblosats client v0.9.19, as in Kilowallet 1.8.7: the Nostr
-  relays are watched (a relay that stops answering is replaced, a chip shows
-  the ones in use); the order book no longer drops open orders; a robot can be
-  used again after recovering its key; taking an order with a robot you
-  already used shows the order's description first; in API mode the chat
-  refreshes by itself. The map works as before (OpenStreetMap's tiles stay
-  off: they would be fetched outside Kilowallet's Tor). Kilowallet 1.8.7
-  inside (server 0.16.2).
+  ROBLO with the Roblosats client v0.9.20, as in Kilowallet 1.8.8: when your
+  counterpart asks to cancel the trade by agreement, the alert has Accept
+  cancellation and Keep trading (before, accepting was hidden in the chat's
+  "…" menu, which now says Options); once the payment is marked as sent the
+  tab no longer asks you to accept a cancellation the coordinator would
+  refuse; the chat of a robot no longer goes silent when several robots have
+  open orders (one Nostr subscription per relay for all of them); in API mode
+  each chat message is decrypted once. Kilowallet 1.8.8 inside (server
+  0.16.3).
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
