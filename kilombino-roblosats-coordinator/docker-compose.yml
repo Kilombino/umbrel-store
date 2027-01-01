@@ -16,7 +16,7 @@ version: "3.7"
 # settings, secrets, the database, the onion), and Umbrel never overwrites what is already there.
 
 x-roblosats: &roblosats
-  image: ghcr.io/kilombino/roblosats-coordinator:0.9.21-c1@sha256:6b791278cadaaf7469b1305b6f9c29b0a51b728a6e01526fbcc25fb04f9f7ad1
+  image: ghcr.io/kilombino/roblosats-coordinator:0.9.23-c1@sha256:9269f154f990b966197713105b6510c7f549f6d8c11f3cc8e22721ade37f780d
   restart: on-failure
   network_mode: service:tor
   entrypoint: ["/umbrel/run.sh"]
