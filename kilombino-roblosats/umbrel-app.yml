@@ -2,7 +2,7 @@ manifestVersion: 2
 id: kilombino-roblosats
 category: bitcoin
 name: Roblosats
-version: "0.9.23"
+version: "0.9.24"
 tagline: Simple and private P2P exchange for Bitcoin (BLAKE2b)
 description: >-
   Roblosats is RoboSats for the Bitcoin BLAKE2b chain (BTC): a simple and
@@ -34,6 +34,10 @@ description: >-
   Lightning Fork with ThunderHub XBT, or any wallet that pays BLAKE2b
   Lightning invoices).
 releaseNotes: >-
+  Roblosats 0.9.24: on a phone with a short screen, the order page's ORDER /
+  CONTRACT tabs no longer sit under the top bar's search button.
+
+
   Roblosats 0.9.23: Lightning or on-chain at a glance (the gold coin, or the
   gold coin with the winged bolt, on every order; "BTC on-chain" / "BTC over
   Lightning" in the order and trade screens); the agreed amount of a 丰 sat
