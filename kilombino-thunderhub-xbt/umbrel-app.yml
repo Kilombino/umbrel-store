@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-thunderhub-xbt
 category: lightning
 name: ThunderHub XBT
-version: "0.19.1-xbt.8"
+version: "0.19.1-xbt.9"
 tagline: ThunderHub for Lightning on the Bitcoin BLAKE2b chain
 description: >-
   ThunderHub XBT is ThunderHub, the LND node manager, forked for the Bitcoin
@@ -50,6 +50,18 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  0.19.1-xbt.9: Channels get an "Implementation" column: LND, CLN or "?",
+  from the peer's feature bits (LND sets 2023 or 31; CLN sets 43, 47 and 51
+  without LND's). Coins reserved by a review that was not completed (or by
+  LND) no longer vanish: the UTXO list, the coin pickers and the on-chain
+  balance keep them, marked "Reserved" with the time left, and ThunderHub's
+  own reservations can be released early. The review says "These coins have
+  been reserved for 5 minutes". Receive on-chain to bc1q or bc1p: it opens
+  on the first unused address (type from the On-chain change setting, bc1q
+  by default), arrows browse the other unused ones, and at most 10 unused
+  per type are kept.
+
+
   0.19.1-xbt.8: Coin control in on-chain sends: choose exactly which coins
   are spent (amount, address, bc1q/bc1p type and confirmations shown; with
   Send all, all the ticked coins minus the fee), and the review lists each
