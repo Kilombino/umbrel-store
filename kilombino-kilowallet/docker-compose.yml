@@ -11,7 +11,7 @@ services:
       PROXY_AUTH_WHITELIST: "/roblo/static/*"
 
   web:
-    image: ghcr.io/kilombino/kilowallet-server:0.16.4@sha256:84af8d993db5cd7fd163da800c8845a6f9c57a996839f792affca1487fe46ad2
+    image: ghcr.io/kilombino/kilowallet-server:0.16.5@sha256:ad5fd3d405edf8c361f82aa45bacbdf615c4be045ee71882efc5b95d5f2e5c18
     user: "1000:1000"
     restart: on-failure
     # A coinjoin round or the Ark engine may be writing its state when stopped.
