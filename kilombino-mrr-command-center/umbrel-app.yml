@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: kilombino-mrr-command-center
 category: bitcoin
 name: MRR Command Center
-version: "1.8.1"
+version: "1.8.2"
 tagline: Buy BLAKE2b hashrate on MiningRigRentals and check it reaches your DATUM
 description: >-
   A dashboard for buying hashrate on MiningRigRentals (MRR), by renting the
@@ -20,7 +20,8 @@ description: >-
   difficulty and block rewards). Each rental gets a worker of its own, so the dashboard can tell
   them apart and give a verdict per rental: paid, what MRR says, and what
   reached the gateway. Finished rentals are kept for 7 days, and a rig that
-  delivered becomes a favourite.
+  delivered becomes a favourite; any finished rental's rig can be starred or
+  blacklisted by hand.
 
 
   PYBLØCK TOO
@@ -90,6 +91,16 @@ path: ""
 defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
+  1.8.2: the face, the %, the verdict, the ticket offer and the blacklist now
+  come from one judgement: happy at 100 % or more of what was paid, sad only
+  when a rental is clearly short and under 95 %. No rental over 100 % shows a
+  sad or straight face any more, and no ticket is offered at 96-99 %. Finished
+  rentals get favourite and blacklist buttons for their rig (the blacklist asks
+  first). The automatic rental notice starts with what it cost and the MRR
+  balance left. Bigger folds, and a tab left open across an update offers a
+  reload.
+
+
   1.8.1: the panel now says bought hashrate (only the machines are rented) and
   calls the people who rent out rigs (MRR owners, PyBLØCK and P2Hash sellers)
   hashmakers, in every text and notice and in all six languages. Under "Te
