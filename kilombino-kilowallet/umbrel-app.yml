@@ -5,7 +5,7 @@ manifestVersion: 1.3.0
 id: kilombino-kilowallet
 category: bitcoin
 name: Kilowallet
-version: "0.16.7"
+version: "0.16.8"
 tagline: The Bitcoin BLAKE2b (BTC) wallet, on your own node
 description: >-
   Kilowallet is the wallet of the Kilowallet Android app for the Bitcoin
@@ -113,8 +113,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Kilowallet 1.8.12 inside (server 0.16.7): ROBLO with the Roblosats client
-  v0.9.24 (on a phone with a short screen, the ORDER / CONTRACT tabs of an
-  order stay below the top bar); clearer movement chips.
+  Kilowallet 1.8.13 inside (server 0.16.8): coin labels (in the backup file,
+  BIP-329 export and import), one notification for money moved between your
+  own wallets, and for Lightning: sign and verify messages with the node key,
+  keysend payments.
 submitter: Kilombino
 submission: https://github.com/Kilombino/umbrel-store
